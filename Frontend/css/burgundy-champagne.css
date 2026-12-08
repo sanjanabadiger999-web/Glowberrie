@@ -687,6 +687,13 @@ html.ed-redesign .hero.ed-hero .hero-accent {
   background: var(--gb-white);
 }
 
+/* The legacy page-level hero animation started the whole column at opacity 0.
+   In the editorial layout the fade lives on .ed-hero-media-stack instead, so the
+   container stays visible even if animations are disabled or paused. */
+html.ed-redesign .hero.ed-hero #heroMedia {
+  animation: none;
+}
+
 /* Warm the opening image and feather its edges into the champagne ground so
    it reads as part of the page rather than a pasted-in banner. */
 .ed-hero-banner {
@@ -1671,6 +1678,14 @@ html.ed-redesign .site-footer {
 .product-detail-media {
   background: var(--gb-champagne-warm);
   border-right: 1px solid var(--gb-gold-line-soft);
+}
+
+/* Show the full product photograph on the detail page. The catalogue card
+   intentionally crops to a square, but the detail view should stay true to the
+   image the customer clicked, without upscaling or cutting it off. */
+.product-detail-media img {
+  object-fit: contain;
+  object-position: center;
 }
 
 .product-detail-info h1 {

@@ -567,8 +567,11 @@ body {
   transition: transform 1s var(--ease-out);
 }
 
+/* Keep the detail photo at its true scale: the media column already matches
+   the square catalogue crop, so a hover zoom only makes the shot look enlarged
+   and cut off. */
 .product-detail:hover .product-detail-media img {
-  transform: scale(1.04);
+  transform: none;
 }
 
 .review-item {

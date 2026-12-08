@@ -14,6 +14,11 @@ import { auth, fetchWithAuth } from './auth.js';
 const PRODUCT_IMAGE_OVERRIDES = [
   { match: '61xxiBVDoaL', src: 'https://plain-apac-prod-public.komododecks.com/202611/30/KOtUAthr5rza4mMLXmVj/image.jpg' },
   { match: '41QTobpp1iL', src: 'https://plain-apac-prod-public.komododecks.com/202611/30/L28UOpQ2u8ZuxttrfCq2/image.png' },
+  // Local cutouts for the same two cleansers. The product page resolves the
+  // API's image URL through the rules above, but any already-rendered copy of
+  // these files is repaired to the same shot so cards and details match.
+  { match: 'products/p1.webp', src: 'https://plain-apac-prod-public.komododecks.com/202611/30/KOtUAthr5rza4mMLXmVj/image.jpg' },
+  { match: 'products/p3.webp', src: 'https://plain-apac-prod-public.komododecks.com/202611/30/L28UOpQ2u8ZuxttrfCq2/image.png' },
   { match: 'la-roche-posay-vitamin-c-detergente-illuminante', src: 'assets/products/p2.webp' },
   { match: 'dot-key-vitamin-c-e-super-bright-moisturizer', src: 'https://images-static.nykaa.com/media/catalog/product/tr:h-800,w-800,cm-pad_resize/e/9/e9e5b79DOTKE00000054l_1.jpg' },
 ];

@@ -9,6 +9,9 @@ function repair(img) {
   if (!(img instanceof HTMLImageElement) || repaired.has(img)) return;
   const current = img.getAttribute('src');
   if (!current) return;
+  // The main detail shot is the page's focal image, so never defer it as a
+  // lazy below-the-fold image.
+  if (img.classList.contains('product-detail-image')) img.loading = 'eager';
   const resolved = resolveProductImageUrl(current);
   if (!resolved || resolved === current) {
     repaired.add(img);
