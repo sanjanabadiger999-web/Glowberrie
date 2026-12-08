@@ -1,0 +1,103 @@
+/* Minimal, reversible category marquee enhancement.
+   Keeps original chip look; only changes layout/motion for #categoryFilter. */
+
+#categoryFilter.marquee-ready {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  padding: 4px 0;
+  /* keep original spacing context */
+}
+
+#categoryFilter .marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-2, 8px);
+  width: max-content;
+  align-items: stretch;
+  will-change: transform;
+  animation: gb-category-marquee var(--gb-marquee-duration, 28s) linear infinite;
+}
+
+#categoryFilter .marquee-group {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-2, 8px);
+  align-items: stretch;
+}
+
+#categoryFilter.marquee-ready .chip {
+  flex: 0 0 248px;
+  width: 248px;
+  min-width: 248px;
+  max-width: 248px;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  font-size: 13px;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+
+/* Move from right to left continuously */
+@keyframes gb-category-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Pause on hover and keyboard focus */
+#categoryFilter.marquee-ready:hover .marquee-track,
+#categoryFilter.marquee-ready:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+#categoryFilter.marquee-ready .chip:focus-visible {
+  outline: 2px solid var(--botanical, #394735);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 720px) {
+  #categoryFilter.marquee-ready .chip {
+    flex-basis: 220px;
+    width: 220px;
+    min-width: 220px;
+    max-width: 220px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  #categoryFilter.marquee-ready .chip {
+    flex-basis: 200px;
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #categoryFilter .marquee-track {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  #categoryFilter .marquee-group[aria-hidden="true"] {
+    display: none !important;
+  }
+  #categoryFilter.marquee-ready {
+    overflow: visible;
+  }
+}

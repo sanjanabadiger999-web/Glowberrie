@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | GlowBerrie</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+  <script type="module" crossorigin src="/assets/cart-CXIDg_HX.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-B5wEUMwg.js">
+  <link rel="modulepreload" crossorigin href="/assets/motion-BISpYwYL.js">
+  <link rel="modulepreload" crossorigin href="/assets/catalog-CmjDup_f.js">
+  <link rel="modulepreload" crossorigin href="/assets/site-Bh0xHFbv.js">
+  <link rel="modulepreload" crossorigin href="/assets/razorpay-Cd_E2xF0.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BhEe158k.css">
+  <link rel="stylesheet" crossorigin href="/assets/motion-BsiJLRiJ.css">
+  <link rel="stylesheet" href="css/burgundy-champagne.css">
+</head>
+<body class="catalog-page" data-page="cart">
+        <header class="site-header">
+        <div class="site-header-row">
+            <div class="header-left">
+                <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navSidebar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                </button>
+                <a class="brand-wordmark" href="home.html" aria-label="GlowBerrie home"><img class="site-logo" src="/assets/glowberrie-logo-D7kkGT7w.jpg" alt="GlowBerrie logo">
+                    <span class="wordmark-name">GlowBerrie</span>
+                    <span class="wordmark-tag">Skincare &amp; Beauty</span>
+                </a>
+            </div>
+
+            <div class="header-right">
+                <form id="headerSearch" class="header-search" role="search">
+                    <label class="visually-hidden" for="headerSearchInput">Search products</label>
+                    <input type="search" id="headerSearchInput" name="q" placeholder="Search the catalogue" autocomplete="off">
+                    <button type="submit">Search</button>
+                </form>
+                <a class="icon-btn cart-link" href="cart.html" data-nav-page="cart" data-cart-link aria-label="Cart, empty" title="Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 11H7.2L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+                    <span class="cart-badge" data-cart-badge hidden>0</span>
+                </a>
+                <div class="profile-menu-wrap" id="profileMenuWrap">
+                    <button type="button" class="icon-btn profile-toggle" id="profileToggle" aria-label="Account menu" aria-expanded="false" aria-controls="profileDropdown">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown" hidden></div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-overlay" id="navOverlay" hidden></div>
+        <aside class="nav-sidebar" id="navSidebar" aria-label="Site menu" aria-hidden="true">
+            <div class="nav-sidebar-head">
+                <span class="nav-sidebar-title">Menu</span>
+                <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a class="sidebar-link" href="home.html"><span class="sidebar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5h4v5"/></svg></span><span>Home</span></a></li>
+                <li><a class="sidebar-link" href="home.html?tab=all"><span class="sidebar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 13h6"/></svg></span><span>Shop All</span></a></li>
+                <li><a class="sidebar-link" href="home.html?tab=new"><span class="sidebar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 14.6 8.4 20.5 9.2 16.2 13.3 17.2 19.2 12 16.4 6.8 19.2 7.8 13.3 3.5 9.2 9.4 8.4Z"/></svg></span><span>New Arrivals</span></a></li>
+                <li><a class="sidebar-link" href="home.html?tab=best"><span class="sidebar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><span>Best Sellers</span></a></li>
+                <li><a class="sidebar-link" href="home.html?tab=offers"><span class="sidebar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12V7a2 2 0 0 0-2-2h-5L4 14l6 6 9-9Z"/><circle cx="14.5" cy="9.5" r="1.2"/></svg></span><span>Offers</span></a></li>
+            </ul>
+        </aside>
+    </header>
+
+    <main class="page-shell">
+        <div class="cart-head">
+            <h1>Your Cart</h1>
+            <p id="cartStatus" class="catalog-status">Loading your cart&hellip;</p>
+        </div>
+        <div id="alertBox" class="alert" role="alert"></div>
+        <section id="cartView" aria-live="polite"></section>
+
+        <section id="checkoutSection" class="checkout-section" aria-labelledby="checkoutHeading" hidden>
+            <div class="checkout-grid">
+                <form id="checkoutForm" class="checkout-form" novalidate>
+                    <h2 id="checkoutHeading">Delivery details</h2>
+                    <p class="checkout-hint">We use these details only to deliver this order.</p>
+
+                    <div class="form-group">
+                        <label for="shipName">Full name</label>
+                        <input id="shipName" name="shippingName" type="text" autocomplete="name"
+                               maxlength="120" required>
+                        <p class="error-text" id="shipNameError"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shipPhone">Phone</label>
+                        <input id="shipPhone" name="shippingPhone" type="tel" inputmode="tel"
+                               autocomplete="tel" maxlength="20" required>
+                        <p class="error-text" id="shipPhoneError"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shipAddress">Delivery address</label>
+                        <textarea id="shipAddress" name="shippingAddress" rows="3"
+                                  autocomplete="street-address" maxlength="500" required></textarea>
+                        <p class="error-text" id="shipAddressError"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shipNotes">Order notes <span class="optional">(optional)</span></label>
+                        <textarea id="shipNotes" name="notes" rows="2" maxlength="500"></textarea>
+                    </div>
+
+                    <fieldset class="checkout-methods">
+                        <legend>Payment method</legend>
+                        <label class="checkout-method-option">
+                            <input type="radio" name="paymentMethod" value="RAZORPAY" checked>
+                            <span>Pay securely with Razorpay</span>
+                        </label>
+                        <label class="checkout-method-option">
+                            <input type="radio" name="paymentMethod" value="COD">
+                            <span>Cash on delivery</span>
+                        </label>
+                    </fieldset>
+
+                    <div id="paymentNotice" class="payment-notice" role="status"></div>
+
+                    <button type="submit" id="placeOrderBtn" class="btn btn-block">
+                        Place order
+                    </button>
+                    <p id="checkoutSecureNote" class="checkout-secure">
+                        Payments are processed by Razorpay. GlowBerrie never sees your payment details.
+                    </p>
+                </form>
+
+                <aside class="checkout-summary" aria-label="Order summary">
+                    <h2>Order summary</h2>
+                    <div id="checkoutSummary" class="checkout-summary-lines"></div>
+                    <p class="checkout-total-note">
+                        The final total is calculated on the server from live catalogue prices.
+                    </p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="brand-wordmark">
+                    
+                    <span class="wordmark-name">GlowBerrie</span>
+                </span>
+                <p>Skincare and beauty products, catalogued by category and reviewed by customers.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="home.html">All products</a></li>
+                </ul>
+                <ul id="footerCategories"></ul>
+            </div>
+            <div class="footer-col">
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Sign in</a></li>
+                    <li><a href="signup.html">Create account</a></li>
+                    <li><a href="profile.html">My profile</a></li>
+                    <li><a href="cart.html">Your cart</a></li>
+                    <li><a href="orders.html">Your orders</a></li>
+                    <li><a href="/admin">Admin sign in</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Legal &amp; support</h3>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; <span data-year>2026</span> GlowBerrie</span>
+            <span>Burgundy &middot; Champagne</span>
+        </div>
+    </footer>
+
+
+<script type="module" src="js/catalog-image-fix.js"></script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" class="ed-redesign">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowBerrie | Skincare &amp; Beauty</title>
+    <meta name="description" content="GlowBerrie is a skincare and beauty shop. Browse the catalogue by category, read customer reviews and buy the products you already know.">
+    <meta property="og:title" content="GlowBerrie | Skincare &amp; Beauty">
+    <meta property="og:description" content="Browse the GlowBerrie skincare and beauty catalogue by category.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+  <script type="module" crossorigin src="/assets/home-C8NzLcGc.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-B5wEUMwg.js">
+  <link rel="modulepreload" crossorigin href="/assets/motion-BISpYwYL.js">
+  <link rel="modulepreload" crossorigin href="/assets/catalog-CmjDup_f.js">
+  <link rel="modulepreload" crossorigin href="/assets/site-Bh0xHFbv.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BhEe158k.css">
+  <link rel="stylesheet" crossorigin href="/assets/motion-BsiJLRiJ.css">
+  <link rel="stylesheet" href="css/category-marquee.css">
+  <link rel="stylesheet" href="css/editorial-redesign.css">
+  <link rel="stylesheet" href="css/category-showcase.css">
+  <link rel="stylesheet" href="css/burgundy-champagne.css">
+</head>
+<body class="catalog-page" data-page="home">
+    <header class="site-header">
+        <div class="site-header-row">
+            <div class="header-left">
+                <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navSidebar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                </button>
+                <a class="brand-wordmark" href="home.html" aria-label="GlowBerrie home"><img class="site-logo" src="/assets/glowberrie-logo-D7kkGT7w.jpg" alt="GlowBerrie logo">
+                    <span class="wordmark-name">GlowBerrie</span>
+                    <span class="wordmark-tag">Skincare &amp; Beauty</span>
+                </a>
+            </div>
+
+            <div class="header-right">
+                <form id="headerSearch" class="header-search" role="search">
+                    <label class="visually-hidden" for="headerSearchInput">Search products</label>
+                    <input type="search" id="headerSearchInput" name="q" placeholder="Search the catalogue" autocomplete="off">
+                    <button type="submit">Search</button>
+                </form>
+                <a class="icon-btn cart-link" href="cart.html" data-nav-page="cart" data-cart-link aria-label="Cart, empty" title="Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 11H7.2L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+                    <span class="cart-badge" data-cart-badge hidden>0</span>
+                </a>
+                <div class="profile-menu-wrap" id="profileMenuWrap">
+                    <button type="button" class="icon-btn profile-toggle" id="profileToggle" aria-label="Account menu" aria-expanded="false" aria-controls="profileDropdown">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown" hidden></div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-overlay" id="navOverlay" hidden></div>
+        <aside class="nav-sidebar" id="navSidebar" aria-label="Site menu" aria-hidden="true">
+            <div class="nav-sidebar-head">
+                <span class="nav-sidebar-title">Menu</span>
+                <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a class="sidebar-link" href="home.html"><span class="sidebar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5h4v5"/></svg></span><span>Home</span></a></li>
+                <li><a class="sidebar-link" href="home.html?tab=all"><span class="sidebar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 13h6"/></svg></span><span>Shop All</span></a></li>
+                <li><a class="sidebar-link" href="home.html?tab=new"><span class="sidebar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 14.6 8.4 20.5 9.2 16.2 13.3 17.2 19.2 12 16.4 6.8 19.2 7.8 13.3 3.5 9.2 9.4 8.4Z"/></svg></span><span>New Arrivals</span></a></li>
+                <li><a class="sidebar-link" href="home.html?tab=best"><span class="sidebar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><span>Best Sellers</span></a></li>
+                <li><a class="sidebar-link" href="home.html?tab=offers"><span class="sidebar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12V7a2 2 0 0 0-2-2h-5L4 14l6 6 9-9Z"/><circle cx="14.5" cy="9.5" r="1.2"/></svg></span><span>Offers</span></a></li>
+            </ul>
+        </aside>
+    </header>
+
+    <div class="alert-wrap">
+        <div id="alertBox" class="alert" role="alert"></div>
+    </div>
+
+    <div id="accountStrip" class="account-strip" hidden>
+        <div class="account-strip-inner">
+            <div class="avatar" id="avatarText">U</div>
+            <p class="hero-name">Welcome back, <span id="welcomeUser">...</span></p>
+            <span id="roleBadge" class="role-badge">CUSTOMER</span>
+        </div>
+    </div>
+
+    <main>
+        <section class="hero ed-hero" id="edHeroStage" aria-labelledby="heroTitle">
+            <div class="hero-inner">
+                <div class="ed-hero-wordmark" aria-hidden="true">GlowBerrie</div>
+                <div>
+                    <span class="hero-eyebrow">Skincare &amp; Beauty</span>
+                    <h1 id="heroTitle" data-ed-reveal>The quiet art of <em>everyday care.</em></h1>
+                    <p class="hero-copy" data-ed-reveal>
+                        An editorial shelf of original GlowBerrie products, organised
+                        by the way you build your routine.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn" href="#catalog">Shop the catalogue</a>
+                        <a class="btn outline" href="#edCategories">Explore categories</a>
+                    </div>
+                    <div class="hero-accent" aria-hidden="true"></div>
+                </div>
+                <div class="hero-media" id="heroMedia" aria-hidden="true"></div>
+                <span class="ed-hero-scroll" aria-hidden="true">Scroll to explore</span>
+            </div>
+        </section>
+
+        <section class="ed-categories" id="edCategories" aria-labelledby="edCategoryTitle">
+            <div class="ed-section-head">
+                <div>
+                    <span class="hero-eyebrow">The collection</span>
+                    <h2 id="edCategoryTitle" data-ed-reveal>Skincare, <em>by ritual.</em></h2>
+                </div>
+            </div>
+            <div class="ed-marquee" aria-label="GlowBerrie product categories">
+                <div class="ed-marquee-track" id="edMarqueeTrack"></div>
+            </div>
+        </section>
+
+        <section class="ed-reveal-stage" id="edRevealStage" aria-labelledby="edRevealTitle">
+            <div class="ed-sticky">
+                <div class="ed-reveal-media" id="edRevealMedia" aria-hidden="true"></div>
+                <div class="ed-reveal-copy">
+                    <h2 id="edRevealTitle" data-ed-reveal>Everything in its <em>own place.</em></h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="ed-ritual-stage" id="edRitualStage" aria-labelledby="edRitualTitle">
+            <div class="ed-sticky">
+                <div class="ed-ritual-head">
+                    <h2 id="edRitualTitle" data-ed-reveal>The <em>ritual.</em></h2>
+                    <span>four considered steps</span>
+                </div>
+                <div class="ed-ritual-rows" id="edRitualRows"></div>
+            </div>
+        </section>
+
+        <section class="ed-statement" aria-labelledby="edStatementTitle">
+            <div class="ed-statement-inner">
+                <span class="ed-script">considered, always</span>
+                <h2 id="edStatementTitle" data-ed-reveal>Care that feels <em>quietly yours.</em></h2>
+                <p>
+                    GlowBerrie keeps the focus on the products themselves: their names,
+                    categories, images and prices, exactly as they are in the catalogue.
+                </p>
+            </div>
+        </section>
+
+        <section class="ed-editorial" id="edEditorial" aria-labelledby="edEditorialTitle">
+            <div class="ed-section-head">
+                <div>
+                    <span class="hero-eyebrow">The details</span>
+                    <h2 id="edEditorialTitle" data-ed-reveal>A shelf with <em>clear intent.</em></h2>
+                </div>
+                <p>Three ways the GlowBerrie shop keeps things simple.</p>
+            </div>
+            <div class="ed-editorial-grid">
+                <article class="ed-editorial-card">
+                    <img src="assets/products/p1.webp" data-ed-product-pid="1" alt="" loading="lazy">
+                    <h3 data-ed-reveal>Original products</h3>
+                    <p>Names, categories and prices come from the live GlowBerrie catalogue &mdash; never invented.</p>
+                    <a href="#catalog">See the collection</a>
+                </article>
+                <article class="ed-editorial-card">
+                    <img src="assets/products/p2.webp" data-ed-product-pid="2" alt="" loading="lazy">
+                    <h3 data-ed-reveal>Categories that connect</h3>
+                    <p>Choose a category to filter the same catalogue used by the shop, search and product pages.</p>
+                    <a href="#edCategories">Browse categories</a>
+                </article>
+                <article class="ed-editorial-card">
+                    <img src="assets/products/p3.webp" data-ed-product-pid="3" alt="" loading="lazy">
+                    <h3 data-ed-reveal>A cart that follows you</h3>
+                    <p>Sign in to keep your cart, review your orders and write reviews on products you know.</p>
+                    <a href="cart.html">Open your cart</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="ed-faq" aria-labelledby="edFaqTitle">
+            <div class="ed-section-head">
+                <div>
+                    <span class="hero-eyebrow">Good to know</span>
+                    <h2 id="edFaqTitle" data-ed-reveal>Questions, <em>answered.</em></h2>
+                </div>
+                <p>Practical details about browsing and using the GlowBerrie shop.</p>
+            </div>
+            <div class="ed-faq-list">
+                <div class="ed-faq-item">
+                    <button type="button" class="ed-faq-q" id="edFaqQ1" aria-expanded="false" aria-controls="edFaqPanel1">
+                        <span>Do I need an account to browse?</span><span class="ed-faq-mark" aria-hidden="true">+</span>
+                    </button>
+                    <div class="ed-faq-panel" id="edFaqPanel1" role="region" aria-labelledby="edFaqQ1" aria-hidden="true">
+                        <div class="ed-faq-panel-inner">
+                            <p>No. The catalogue, categories, product details and reviews are public. Sign in to save a cart, place orders and write reviews.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ed-faq-item">
+                    <button type="button" class="ed-faq-q" id="edFaqQ2" aria-expanded="false" aria-controls="edFaqPanel2">
+                        <span>Are the product details original?</span><span class="ed-faq-mark" aria-hidden="true">+</span>
+                    </button>
+                    <div class="ed-faq-panel" id="edFaqPanel2" role="region" aria-labelledby="edFaqQ2" aria-hidden="true">
+                        <div class="ed-faq-panel-inner">
+                            <p>Yes. Names, categories, images and prices come from the GlowBerrie catalogue API. Where a field is unavailable, it is left out rather than guessed.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ed-faq-item">
+                    <button type="button" class="ed-faq-q" id="edFaqQ3" aria-expanded="false" aria-controls="edFaqPanel3">
+                        <span>How do I find a product?</span><span class="ed-faq-mark" aria-hidden="true">+</span>
+                    </button>
+                    <div class="ed-faq-panel" id="edFaqPanel3" role="region" aria-labelledby="edFaqQ3" aria-hidden="true">
+                        <div class="ed-faq-panel-inner">
+                            <p>Use search, the category filters or the moving category showcase above. Load More reveals the catalogue in batches of 24.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ed-faq-item">
+                    <button type="button" class="ed-faq-q" id="edFaqQ4" aria-expanded="false" aria-controls="edFaqPanel4">
+                        <span>Where can I see my orders?</span><span class="ed-faq-mark" aria-hidden="true">+</span>
+                    </button>
+                    <div class="ed-faq-panel" id="edFaqPanel4" role="region" aria-labelledby="edFaqQ4" aria-hidden="true">
+                        <div class="ed-faq-panel-inner">
+                            <p>Signed-in customers can open the account menu and choose Orders, or go directly to the Orders page.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-section" aria-labelledby="categoryTitle">
+            <div class="section-inner">
+                <div class="section-head">
+                    <div>
+                        <span class="hero-eyebrow">The shelf</span>
+                        <h2 id="categoryTitle">Browse by category</h2>
+                        <p>Every category in the GlowBerrie catalogue.</p>
+                    </div>
+                </div>
+                <div id="categoryGrid" class="category-grid" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="catalog-shell" id="catalog" aria-labelledby="catalogTitle">
+            <header class="catalog-header">
+                <h2 id="catalogTitle" data-ed-reveal>All products</h2>
+                <p id="catalogStatus" class="catalog-status" role="status">Loading products&hellip;</p>
+            </header>
+
+            <div class="catalog-controls">
+                <div id="catalogTabs" class="category-filter" role="tablist" aria-label="Catalogue views">
+                    <button type="button" class="chip active" data-tab="all" role="tab" aria-selected="true">All</button>
+                    <button type="button" class="chip" data-tab="new" role="tab" aria-selected="false">New Arrivals</button>
+                    <button type="button" class="chip" data-tab="offers" role="tab" aria-selected="false">Offers</button>
+                </div>
+                <div class="search-wrap">
+                    <label class="visually-hidden" for="catalogSearch">Search products</label>
+                    <input type="search" id="catalogSearch" class="search-input" placeholder="Search products or categories&hellip;" autocomplete="off">
+                </div>
+            </div>
+
+            <div id="categoryFilter" class="category-filter" aria-label="Filter by category"></div>
+            <div id="productGrid" class="product-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="brand-section" aria-labelledby="brandTitle">
+            <div class="section-inner">
+                <div class="brand-panel">
+                    <div>
+                        <span class="hero-eyebrow">The GlowBerrie shelf</span>
+                        <h2 id="brandTitle">A quiet, champagne-and-burgundy palette for an honest catalogue.</h2>
+                        <p>
+                            GlowBerrie lists real products from its own catalogue with the
+                            information the shop actually stores: name, category, image and
+                            customer reviews. No invented ratings, no fake discounts, no
+                            claims the products have not earned.
+                        </p>
+                        <div class="brand-facts">
+                            <div class="brand-fact">
+                                <strong id="brandProductCount">&mdash;</strong>
+                                <span>products in the live catalogue</span>
+                            </div>
+                            <div class="brand-fact">
+                                <strong id="brandCategoryCount">&mdash;</strong>
+                                <span>categories to browse</span>
+                            </div>
+                            <div class="brand-fact">
+                                <strong>Reviews from customers</strong>
+                                <span>written by signed-in shoppers</span>
+                            </div>
+                            <div class="brand-fact">
+                                <strong>Cart that follows you</strong>
+                                <span>saved on your account</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="brand-swatch" aria-hidden="true">
+                        <div class="swatch lily">Dusty rose</div>
+                        <div class="swatch saffron">Soft gold</div>
+                        <div class="swatch botanical">Deep burgundy</div>
+                        <div class="swatch ivory">Champagne</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="brand-wordmark">
+                    
+                    <span class="wordmark-name">GlowBerrie</span>
+                </span>
+                <p>Skincare and beauty products, catalogued by category and reviewed by customers.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="home.html">All products</a></li>
+                </ul>
+                <ul id="footerCategories"></ul>
+            </div>
+            <div class="footer-col">
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Sign in</a></li>
+                    <li><a href="signup.html">Create account</a></li>
+                    <li><a href="profile.html">My profile</a></li>
+                    <li><a href="cart.html">Your cart</a></li>
+                    <li><a href="orders.html">Your orders</a></li>
+                    <li><a href="/admin">Admin sign in</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Legal &amp; support</h3>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; <span data-year>2026</span> GlowBerrie</span>
+            <span>Burgundy &middot; Champagne</span>
+        </div>
+    </footer>
+
+  <script src="js/category-marquee.js"></script>
+  <script type="module" src="js/editorial-redesign.js"></script>
+  <script type="module" src="js/category-showcase.js"></script>
+  <script type="module" src="js/product-showcase.js"></script>
+  <script type="module" src="js/product-quick-add.js"></script>
+  <script type="module" src="js/catalog-image-fix.js"></script>
+</body>
+</html>

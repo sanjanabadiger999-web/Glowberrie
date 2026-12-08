@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | GlowBerrie</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+  <script type="module" crossorigin src="/assets/signup-BiVBDiV8.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-B5wEUMwg.js">
+  <link rel="modulepreload" crossorigin href="/assets/motion-BISpYwYL.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BhEe158k.css">
+  <link rel="stylesheet" crossorigin href="/assets/motion-BsiJLRiJ.css">
+  <link rel="stylesheet" href="css/burgundy-champagne.css">
+</head>
+<body class="auth-page">
+    <main class="card auth-card">
+        <div class="brand">
+            <img class="logo-img" src="/assets/glowberrie-logo-D7kkGT7w.jpg" alt="GlowBerrie logo">
+            <h1>Create your GlowBerrie account</h1>
+            <p>Sign up to start shopping</p>
+        </div>
+
+        <div id="alertBox" class="alert" role="alert"></div>
+
+        <form id="signupForm" novalidate>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" autocomplete="username" placeholder="e.g. jane_doe">
+                <span class="error-text" id="usernameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+                <span class="error-text" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="numeric" maxlength="14" placeholder="10-digit mobile number">
+                <span class="error-text" id="phoneError"></span>
+            </div>
+
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="new-password" placeholder="At least 6 characters">
+                <span class="error-text" id="passwordError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" placeholder="Re-enter password">
+                <span class="error-text" id="confirmPasswordError"></span>
+            </div>
+
+            <button type="submit" id="signupBtn" class="btn">Sign Up</button>
+        </form>
+
+        <p class="links">Already have an account? <a href="login.html">Login</a></p>
+    </main>
+
+</body>
+</html>

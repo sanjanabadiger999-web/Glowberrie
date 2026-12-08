@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Authorised GlowBerrie staff sign in to the administration console.">
+    <title>Admin Sign In | GlowBerrie</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" href="../favicon.ico" sizes="32x32">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/burgundy-champagne.css">
+</head>
+<body class="auth-experience admin-auth">
+    <main class="auth-layout">
+        <section class="auth-story" aria-labelledby="adminAuthStoryTitle">
+            <a class="auth-brand" href="/home.html" aria-label="GlowBerrie home">
+                <img class="auth-logo" src="../assets/glowberrie-logo-D7kkGT7w.jpg" alt="GlowBerrie">
+            </a>
+
+            <div class="auth-story-copy">
+                <p class="auth-eyebrow">GlowBerrie administration</p>
+                <h1 id="adminAuthStoryTitle">The quiet control centre behind the store.</h1>
+                <p class="auth-lede">One focused place for the catalog, orders, customers and payments that keep GlowBerrie running.</p>
+
+                <div class="auth-routine" aria-label="Admin areas">
+                    <span>Catalog</span>
+                    <span>Orders</span>
+                    <span>Payments</span>
+                </div>
+            </div>
+
+            <div class="admin-workspace-art" aria-hidden="true">
+                <span class="workspace-panel">
+                    <span class="workspace-line workspace-line-long"></span>
+                    <span class="workspace-line workspace-line-short"></span>
+                    <span class="workspace-tile"></span>
+                    <span class="workspace-tile"></span>
+                    <span class="workspace-tile"></span>
+                </span>
+                <span class="workspace-leaf"></span>
+            </div>
+
+            <p class="auth-story-foot">Authorised staff access only</p>
+        </section>
+
+        <section class="auth-form-side">
+            <div class="auth-form-card admin-auth-card">
+                <p class="auth-form-eyebrow">Staff sign in</p>
+                <h2>Admin access</h2>
+                <p class="auth-form-lede">Sign in with an administrator account to open the console.</p>
+
+                <div id="alertBox" class="alert" role="alert" aria-live="polite"></div>
+
+                <form id="adminLoginForm" novalidate>
+                    <div class="form-group">
+                        <label for="usernameOrEmail">Username or email</label>
+                        <input type="text" id="usernameOrEmail" name="usernameOrEmail" autocomplete="username" placeholder="Enter your admin username or email">
+                        <span class="error-text" id="usernameOrEmailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password">
+                        <span class="error-text" id="passwordError"></span>
+                    </div>
+
+                    <button type="submit" id="adminLoginBtn" class="btn btn-block">Open console</button>
+                </form>
+
+                <p class="auth-alt"><a href="/home.html">Back to store</a></p>
+            </div>
+
+            <a class="auth-back-link" href="/home.html">GlowBerrie home</a>
+        </section>
+    </main>
+
+    <script type="module" src="../js/admin-login.js"></script>
+</body>
+</html>

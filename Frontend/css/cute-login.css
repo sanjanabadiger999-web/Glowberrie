@@ -1,0 +1,546 @@
+/* ============================================================
+   GlowBerrie cute customer login layer
+   Adds playful motion and soft pastel details on top of auth.css.
+   Scoped to the customer login page so admin/auth logic is untouched.
+   ============================================================ */
+
+body.customer-auth {
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(255, 214, 228, 0.75), transparent 30%),
+    radial-gradient(circle at 86% 18%, rgba(230, 218, 255, 0.7), transparent 28%),
+    radial-gradient(circle at 72% 92%, rgba(214, 240, 222, 0.75), transparent 32%),
+    radial-gradient(circle at 20% 88%, rgba(255, 236, 200, 0.7), transparent 30%),
+    #fffaf7;
+}
+
+body.customer-auth .auth-layout {
+  background: transparent;
+}
+
+/* ---- Form side ---------------------------------------------------------- */
+
+body.customer-auth .auth-form-side {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 250, 247, 0.82);
+}
+
+.cute-floaties {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cute-floaty {
+  position: absolute;
+  display: block;
+  opacity: 0.75;
+  animation: cute-floaty 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cute-floaty-heart {
+  top: 12%;
+  left: 11%;
+  color: #f2a3ba;
+  font-size: 28px;
+  animation-delay: -1.2s;
+}
+
+.cute-floaty-star {
+  top: 21%;
+  right: 12%;
+  color: #c7a8e5;
+  font-size: 24px;
+  animation-delay: -3.5s;
+}
+
+.cute-floaty-spark {
+  bottom: 22%;
+  left: 14%;
+  color: #8fbea1;
+  font-size: 22px;
+  animation-delay: -5s;
+}
+
+.cute-floaty-bubble {
+  right: 8%;
+  bottom: 16%;
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgba(239, 175, 199, 0.7);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.5);
+  animation-delay: -2.4s;
+}
+
+/* The login artwork uses locally prepared transparent product cutouts, so the
+   pastel story panel stays visible behind every photo with no dark overlay. */
+body.customer-auth .art-product-frame {
+  background: transparent;
+  box-shadow: none;
+  mix-blend-mode: normal;
+}
+
+body.customer-auth .art-product-photo {
+  filter: saturate(1.02) contrast(1.01);
+}
+
+/* ---- Card --------------------------------------------------------------- */
+
+body.customer-auth .auth-form-card {
+  position: relative;
+  z-index: 1;
+  max-width: 452px;
+  padding: 34px 38px 38px;
+  overflow: hidden;
+  border: 1px solid rgba(230, 160, 186, 0.4);
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 250, 0.98));
+  box-shadow:
+    0 34px 74px -38px rgba(135, 82, 108, 0.52),
+    0 0 0 8px rgba(255, 255, 255, 0.55);
+  animation: cute-card-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body.customer-auth .auth-form-card::before {
+  content: "";
+  position: absolute;
+  top: -58px;
+  right: -58px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 205, 221, 0.55), rgba(255, 205, 221, 0));
+  pointer-events: none;
+}
+
+body.customer-auth .auth-form-card::after {
+  content: "";
+  position: absolute;
+  left: -52px;
+  bottom: -62px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 232, 208, 0.48), rgba(201, 232, 208, 0));
+  pointer-events: none;
+}
+
+.cute-card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.cute-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 1px solid rgba(230, 160, 186, 0.38);
+  border-radius: 999px;
+  background: #fff0f5;
+  color: #9b5471;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  animation: cute-bob 4.2s ease-in-out infinite;
+}
+
+.cute-face {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(196, 141, 166, 0.35);
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ffe9f0, #f4ddf0 60%, #e1f0e4);
+  box-shadow: 0 12px 20px -14px rgba(135, 82, 108, 0.7);
+  animation: cute-bob 4.2s ease-in-out infinite -0.5s;
+}
+
+.cute-eye {
+  position: absolute;
+  top: 21px;
+  width: 5px;
+  height: 7px;
+  border-radius: 50%;
+  background: #704b5c;
+  transform-origin: center;
+  animation: cute-blink 5.6s ease-in-out infinite;
+}
+
+.cute-eye-left { left: 18px; }
+.cute-eye-right { right: 18px; }
+
+.cute-mouth {
+  position: absolute;
+  left: 50%;
+  top: 31px;
+  width: 14px;
+  height: 8px;
+  border-bottom: 2px solid #704b5c;
+  border-radius: 0 0 999px 999px;
+  transform: translateX(-50%);
+}
+
+.cute-blush {
+  position: absolute;
+  top: 30px;
+  width: 9px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(235, 126, 158, 0.42);
+}
+
+.cute-blush-left { left: 9px; }
+.cute-blush-right { right: 9px; }
+
+body.customer-auth .auth-form-card h2 {
+  position: relative;
+  z-index: 2;
+  font-size: 36px;
+}
+
+body.customer-auth .auth-form-lede {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 26px;
+  color: #8a6b78;
+}
+
+/* ---- Inputs ------------------------------------------------------------- */
+
+body.customer-auth .auth-form-card .form-group {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 18px;
+}
+
+body.customer-auth .auth-form-card .form-group label {
+  color: #7b5265;
+}
+
+body.customer-auth .auth-form-card .form-group input {
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid rgba(196, 143, 166, 0.36);
+  border-radius: 16px;
+  background: #fffdfd;
+  box-shadow: inset 0 2px 6px rgba(155, 84, 113, 0.05);
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease,
+    background-color 0.22s ease;
+}
+
+body.customer-auth .auth-form-card .form-group input::placeholder {
+  color: #b99da9;
+}
+
+body.customer-auth .auth-form-card .form-group.is-focused input,
+body.customer-auth .auth-form-card .form-group:focus-within input,
+body.customer-auth .auth-form-card .form-group input:focus {
+  border-color: #e58fac;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(229, 143, 172, 0.18), inset 0 2px 6px rgba(155, 84, 113, 0.05);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+body.customer-auth .auth-form-card .form-group input.error {
+  border-color: #d96a82;
+  animation: cute-shake 0.42s ease;
+}
+
+.cute-input-row {
+  position: relative;
+}
+
+.cute-password-group input {
+  padding-right: 58px !important;
+}
+
+.cute-peek {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff0f5;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cute-peek:hover {
+  background: #ffe2ec;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.cute-peek:focus-visible {
+  outline: 2px solid #b85b7d;
+  outline-offset: 2px;
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+
+body.customer-auth .auth-form-card #loginBtn {
+  position: relative;
+  z-index: 2;
+  min-height: 52px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 999px;
+  color: #ffffff;
+  background: linear-gradient(120deg, #f197ad, #c68fd1 48%, #8dc5a5 100%);
+  background-size: 260% 100%;
+  box-shadow: 0 16px 28px -16px rgba(190, 100, 140, 0.85);
+  animation: cute-gradient 8s linear infinite, cute-button-breathe 3.4s ease-in-out infinite;
+}
+
+body.customer-auth .auth-form-card #loginBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 32px -16px rgba(190, 100, 140, 0.9);
+}
+
+body.customer-auth .auth-form-card #loginBtn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+body.customer-auth .auth-form-card #loginBtn:disabled {
+  opacity: 0.78;
+  animation: none;
+}
+
+body.customer-auth .auth-form-card .btn.outline {
+  position: relative;
+  z-index: 2;
+  border: 1.5px solid rgba(198, 143, 209, 0.42);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #8c5d78;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.customer-auth .auth-form-card .btn.outline:hover {
+  background: #fff3f8;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -16px rgba(140, 93, 120, 0.6);
+}
+
+body.customer-auth .auth-back-link {
+  position: relative;
+  z-index: 2;
+  color: #8c5d78;
+}
+
+/* ---- Alerts and sparkles ------------------------------------------------ */
+
+body.customer-auth .alert {
+  position: relative;
+  z-index: 2;
+  border-radius: 14px;
+}
+
+body.customer-auth .alert.show {
+  animation: cute-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cute-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cute-sparkle-burst {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--cute-color, #f2a3ba);
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  animation: cute-burst 0.85s ease-out forwards;
+}
+
+.cute-nudge {
+  animation: cute-nudge 0.45s ease !important;
+}
+
+/* ---- Story side accents ------------------------------------------------- */
+
+body.customer-auth .auth-brand {
+  animation: cute-float-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body.customer-auth .auth-story h1 {
+  animation: cute-float-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+body.customer-auth .auth-lede {
+  animation: cute-float-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+/* ---- Keyframes ---------------------------------------------------------- */
+
+@keyframes cute-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes cute-float-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cute-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes cute-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94%, 97% { transform: scaleY(0.1); }
+}
+
+@keyframes cute-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+@keyframes cute-gradient {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+@keyframes cute-button-breathe {
+  0%, 100% { box-shadow: 0 16px 28px -16px rgba(190, 100, 140, 0.85); }
+  50% { box-shadow: 0 20px 34px -16px rgba(190, 100, 140, 0.95); }
+}
+
+@keyframes cute-floaty {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+  50% { transform: translate3d(6px, -14px, 0) rotate(8deg); }
+}
+
+@keyframes cute-pop {
+  0% { opacity: 0; transform: scale(0.92) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes cute-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)))
+      scale(0.15)
+      rotate(140deg);
+  }
+}
+
+@keyframes cute-nudge {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  30% { transform: translateX(-4px) rotate(-0.25deg); }
+  60% { transform: translateX(4px) rotate(0.25deg); }
+}
+
+/* ---- Responsive --------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  body.customer-auth .auth-form-card {
+    max-width: 480px;
+    border-radius: 26px;
+  }
+
+  .cute-floaty-heart { top: 8%; left: 6%; }
+  .cute-floaty-star { top: 12%; right: 7%; }
+  .cute-floaty-spark { bottom: 12%; left: 8%; }
+  .cute-floaty-bubble { right: 7%; bottom: 10%; }
+}
+
+@media (max-width: 480px) {
+  body.customer-auth .auth-form-card {
+    padding: 28px 24px 30px;
+    border-radius: 22px;
+    box-shadow: 0 24px 54px -34px rgba(135, 82, 108, 0.5);
+  }
+
+  body.customer-auth .auth-form-card h2 {
+    font-size: 31px;
+  }
+
+  .cute-face {
+    width: 46px;
+    height: 46px;
+  }
+
+  .cute-eye { top: 17px; }
+  .cute-eye-left { left: 15px; }
+  .cute-eye-right { right: 15px; }
+  .cute-mouth { top: 26px; }
+  .cute-blush { top: 26px; }
+
+  .cute-floaties { opacity: 0.55; }
+}
+
+/* ---- Reduced motion ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  body.customer-auth *,
+  body.customer-auth *::before,
+  body.customer-auth *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  body.customer-auth .auth-form-card,
+  body.customer-auth .auth-brand,
+  body.customer-auth .auth-story h1,
+  body.customer-auth .auth-lede {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cute-sparkles { display: none; }
+}

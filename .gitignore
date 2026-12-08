@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+target/
+build/
+
+# Runtime data
+uploads/
+*.log
+startup-log.txt
+
+# Local editor/manual backups (never part of the app)
+*.bak
+*.bak-*
+*.orig
+*.rej
+
+# Environment files and secrets - only the templates are tracked
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

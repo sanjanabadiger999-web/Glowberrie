@@ -1,0 +1,422 @@
+/* GlowBerrie category showcase — an editorial bento shelf.
+   Scoped to the homepage category section and layered over the existing
+   category-card markup so the API-driven renderer keeps working unchanged. */
+
+html.ed-redesign .category-section {
+  position: relative;
+  padding: clamp(64px, 8vw, 118px) 0 clamp(72px, 9vw, 132px);
+  background:
+    radial-gradient(120% 80% at 85% 0%, rgba(243, 214, 220, 0.55), transparent 60%),
+    linear-gradient(180deg, var(--ed-plaster) 0%, #eeece6 100%);
+  border-top: 1px solid var(--ed-line-light);
+}
+
+html.ed-redesign .category-section .section-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 64px);
+}
+
+html.ed-redesign .category-section .section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(18px, 5vw, 64px);
+  flex-wrap: wrap;
+  margin: 0 0 clamp(26px, 4vw, 46px);
+  padding: 0 0 clamp(18px, 2.5vw, 26px);
+  border-bottom: 1px solid var(--ed-line);
+}
+
+html.ed-redesign .category-section .section-head > div {
+  min-width: 0;
+}
+
+html.ed-redesign .category-section .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 0;
+  background: transparent;
+  color: var(--ed-dusty);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+html.ed-redesign .category-section .hero-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+html.ed-redesign .category-section .section-head h2 {
+  margin: 0;
+  font-family: var(--ed-serif);
+  font-size: clamp(38px, 5.4vw, 82px);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--ed-ink);
+}
+
+html.ed-redesign .category-section .section-head p {
+  max-width: 34ch;
+  margin: 0 0 6px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: #6d6a63;
+}
+
+/* ---------- Bento grid ---------- */
+
+#categoryGrid.category-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: clamp(190px, 17vw, 248px);
+  gap: clamp(10px, 1.4vw, 18px);
+  counter-reset: gb-cat;
+}
+
+#categoryGrid > :nth-child(1) {
+  grid-column: span 6;
+  grid-row: span 2;
+}
+
+#categoryGrid > :nth-child(n + 2):nth-child(-n + 5) {
+  grid-column: span 3;
+  grid-row: span 1;
+}
+
+#categoryGrid > :nth-child(n + 6) {
+  grid-column: span 4;
+  grid-row: span 1;
+}
+
+#categoryGrid > .empty-cart {
+  grid-column: 1 / -1 !important;
+  grid-row: auto !important;
+}
+
+/* ---------- Card ---------- */
+
+#categoryGrid .category-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(7, 7, 7, 0.16);
+  border-radius: 2px;
+  background: #d9d5cd;
+  counter-increment: gb-cat;
+  transform: translateZ(0);
+  box-shadow: 0 18px 40px -34px rgba(7, 7, 7, 0.55);
+  transition: transform 0.55s var(--ed-ease), box-shadow 0.55s ease, border-color 0.55s ease;
+}
+
+#categoryGrid .category-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(7, 7, 7, 0.28);
+  box-shadow: 0 28px 60px -32px rgba(7, 7, 7, 0.55);
+}
+
+#categoryGrid .category-card:focus-visible {
+  outline: 2px solid var(--ed-dusty);
+  outline-offset: 3px;
+  transform: translateY(-4px);
+}
+
+#categoryGrid .category-card-media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: #dedad2;
+}
+
+#categoryGrid .category-card-media::after {
+  display: none;
+}
+
+#categoryGrid .category-card-media img,
+#categoryGrid .category-card-media .product-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.94) contrast(1.02);
+  transition: transform 1.1s var(--ed-ease), filter 0.6s ease;
+}
+
+#categoryGrid .category-card-media .product-placeholder {
+  display: grid;
+  place-items: center;
+  font-family: var(--ed-serif);
+  font-size: clamp(54px, 7vw, 96px);
+  color: rgba(255, 255, 255, 0.72);
+  background: linear-gradient(135deg, #a9ac9b, #55584d);
+}
+
+#categoryGrid .category-card:hover .category-card-media img,
+#categoryGrid .category-card:focus-visible .category-card-media img {
+  transform: scale(1.075);
+  filter: saturate(1.06) contrast(1.02);
+}
+
+#categoryGrid .category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(178deg, rgba(7, 7, 7, 0) 32%, rgba(7, 7, 7, 0.12) 52%, rgba(7, 7, 7, 0.72) 100%);
+  transition: opacity 0.5s ease;
+}
+
+#categoryGrid .category-card:hover::after {
+  opacity: 0.92;
+}
+
+#categoryGrid .category-card::before {
+  content: counter(gb-cat, decimal-leading-zero);
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  padding: 6px 10px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  background: rgba(7, 7, 7, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+/* ---------- Label ---------- */
+
+#categoryGrid .category-card-label {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name arrow"
+    "count arrow";
+  align-items: end;
+  column-gap: 14px;
+  row-gap: 6px;
+  padding: clamp(16px, 1.8vw, 24px);
+  background: none;
+  border: 0;
+  color: #fff;
+}
+
+#categoryGrid .category-card-label strong {
+  grid-area: name;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--ed-serif);
+  font-size: clamp(20px, 1.9vw, 30px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+  color: #fff;
+  text-wrap: balance;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+}
+
+#categoryGrid .category-card-label > span {
+  grid-area: count;
+  padding-bottom: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+#categoryGrid .category-card-label::after {
+  content: "\2192";
+  grid-area: arrow;
+  align-self: end;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  color: #fff;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  transition: background 0.35s ease, color 0.35s ease, transform 0.35s var(--ed-ease);
+}
+
+#categoryGrid .category-card:hover .category-card-label::after,
+#categoryGrid .category-card:focus-visible .category-card-label::after {
+  background: #fff;
+  color: var(--ed-ink);
+  transform: translate(2px, -2px);
+}
+
+/* The leading tile is the feature shelf. */
+#categoryGrid .category-card:first-child .category-card-label {
+  padding: clamp(20px, 3vw, 38px);
+}
+
+#categoryGrid .category-card:first-child .category-card-label strong {
+  font-size: clamp(34px, 4.4vw, 62px);
+}
+
+#categoryGrid .category-card:first-child .category-card-label > span {
+  font-size: 10px;
+}
+
+#categoryGrid .category-card:first-child .category-card-label::after {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+}
+
+/* ---------- Loading placeholders ---------- */
+
+#categoryGrid > .gb-category-skeleton {
+  border: 1px solid rgba(7, 7, 7, 0.06);
+  border-radius: 2px;
+  background: linear-gradient(100deg, #e6e2da 20%, #f4f2ed 42%, #e6e2da 64%);
+  background-size: 240% 100%;
+  animation: gb-cat-shimmer 1.6s linear infinite;
+}
+
+@keyframes gb-cat-shimmer {
+  to {
+    background-position: -240% 0;
+  }
+}
+
+#categoryGrid.gb-category-ready .category-card {
+  animation: gb-cat-in 0.7s var(--ed-ease) backwards;
+  animation-delay: calc(var(--gb-cat-index, 0) * 55ms);
+}
+
+@keyframes gb-cat-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  #categoryGrid.category-grid {
+    grid-auto-rows: clamp(170px, 22vw, 220px);
+  }
+
+  #categoryGrid .category-card-label strong {
+    font-size: clamp(18px, 2.4vw, 24px);
+  }
+}
+
+@media (max-width: 900px) {
+  #categoryGrid.category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(170px, 34vw, 230px);
+  }
+
+  #categoryGrid.category-grid > :nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  #categoryGrid.category-grid > :nth-child(n + 2) {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+
+  #categoryGrid.category-grid > :nth-child(8) {
+    grid-column: span 2;
+  }
+
+  #categoryGrid .category-card:first-child .category-card-label strong {
+    font-size: clamp(30px, 6vw, 48px);
+  }
+}
+
+@media (max-width: 560px) {
+  html.ed-redesign .category-section {
+    padding: 52px 0 64px;
+  }
+
+  html.ed-redesign .category-section .section-head {
+    align-items: flex-start;
+  }
+
+  #categoryGrid.category-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 190px;
+    gap: 12px;
+  }
+
+  #categoryGrid.category-grid > :nth-child(n) {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+
+  #categoryGrid .category-card-label,
+  #categoryGrid .category-card:first-child .category-card-label {
+    padding: 16px 18px;
+  }
+
+  #categoryGrid .category-card-label strong,
+  #categoryGrid .category-card:first-child .category-card-label strong {
+    font-size: 26px;
+  }
+
+  #categoryGrid .category-card-label > span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #categoryGrid .category-card,
+  #categoryGrid .category-card-media img,
+  #categoryGrid .category-card-label::after {
+    transition: none;
+  }
+
+  #categoryGrid.gb-category-ready .category-card {
+    animation: none;
+  }
+
+  #categoryGrid > .gb-category-skeleton {
+    animation: none;
+  }
+}
+
+/* The dark word in "The ritual." joins the blush accent. */
+html.ed-redesign #edRitualTitle em {
+  font-style: italic;
+  color: var(--ed-dusty);
+}

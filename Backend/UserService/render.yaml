@@ -1,0 +1,98 @@
+# Render Blueprint for the SINGLE GlowBerrie backend (modular monolith).
+# Service URL after deploy: https://glowberrie-api.onrender.com
+#
+# Endpoints: /api/register, /api/login, /api/me, /api/products, /api/cart,
+#            /api/orders, /api/payments/razorpay/**, /api/admin/**, /health
+#
+# NOTE: Render only auto-detects a blueprint at the repository ROOT. This file
+# lives in Backend/UserService, so create the service from the Render dashboard
+# (New -> Web Service -> repo -> Root Directory = Backend/UserService,
+# Runtime = Docker) and copy the env vars below into the dashboard.
+#
+# Every value marked sync:false is a secret or deployment-specific value and is
+# never stored in this repository.
+
+services:
+  - type: web
+    name: glowberrie-api
+    runtime: docker
+    plan: free
+    rootDir: .
+    healthCheckPath: /health
+    envVars:
+      # ---- Database (Aiven MySQL) ----
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+
+      # ---- Auth ----
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ISSUER
+        value: glowberrie-auth
+      - key: JWT_ACCESS_EXPIRY_MINUTES
+        value: "30"
+      - key: JWT_REFRESH_EXPIRY_HOURS
+        value: "168"
+      - key: JWT_COOKIE_SECURE
+        value: "true"
+      - key: JWT_COOKIE_SAME_SITE
+        value: "None"
+
+      # ---- CORS / public URLs ----
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: SITE_URL
+        sync: false
+      - key: FORWARD_HEADERS_STRATEGY
+        value: framework
+
+      # ---- Razorpay (test keys until go-live) ----
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+
+      # ---- Order emails (optional; checkout works without SMTP) ----
+      - key: MAIL_ENABLED
+        value: "true"
+      - key: SPRING_MAIL_HOST
+        sync: false
+      - key: SPRING_MAIL_PORT
+        value: "587"
+      - key: SPRING_MAIL_USERNAME
+        sync: false
+      - key: SPRING_MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: GlowBerrie
+
+      # ---- Admin image uploads ----
+      # Free Render instances have an ephemeral filesystem: uploaded images are
+      # lost on redeploy. Attach a persistent disk and set this to its mount
+      # path (for example /var/data/uploads), or move uploads to object storage.
+      - key: APP_UPLOADS_DIR
+        sync: false
+
+      # ---- One-time first admin bootstrap ----
+      # Leave ADMIN_BOOTSTRAP_ENABLED=true only until the first admin exists,
+      # then set it to false. The password is hashed before storage.
+      - key: ADMIN_BOOTSTRAP_ENABLED
+        value: "true"
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_PHONE
+        sync: false
