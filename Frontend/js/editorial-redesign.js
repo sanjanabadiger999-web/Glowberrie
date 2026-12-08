@@ -13,7 +13,9 @@ import { CATALOG_FALLBACK_PRODUCTS } from './catalog-fallback-data.js';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const HERO_IMAGE_URL = 'https://plain-apac-prod-public.komododecks.com/202611/30/8Q1CDTTho8LqXyStS7VO/image.png';
+  // Served from this project so the opening banner never depends on a
+  // third-party host that can rate-limit, hotlink-block or vanish.
+  const HERO_IMAGE_URL = '/assets/hero/glowberrie-hero.png';
 
   // Requested product image replacements. These are applied only in the
   // editorial homepage layer so the catalog API, database and shared modules
@@ -203,12 +205,13 @@ import { CATALOG_FALLBACK_PRODUCTS } from './catalog-fallback-data.js';
   }
 
   function buildHero() {
-    if (!state.dataLoaded) return;
+    // The opening banner is a local asset and needs no catalogue data, so it can
+    // render immediately instead of waiting on (or failing with) the API.
     const media = byId('heroMedia');
-    if (!media || media.querySelector('.ed-hero-media-stack')) return;
-    if (!media.querySelector('.hero-shot, .hero-fallback')) return;
+    if (!media) return;
 
     media.querySelectorAll('.hero-shot, .hero-fallback').forEach((node) => node.remove());
+    if (media.querySelector('.ed-hero-media-stack')) return;
 
     const stack = make('div', 'ed-hero-media-stack');
     stack.setAttribute('aria-hidden', 'true');
@@ -220,6 +223,13 @@ import { CATALOG_FALLBACK_PRODUCTS } from './catalog-fallback-data.js';
     image.loading = 'eager';
     image.width = 1213;
     image.height = 880;
+
+    // If the banner file is ever missing, swap the empty column for a quiet
+    // branded plate instead of leaving a blank rectangle behind the copy.
+    image.addEventListener('error', () => {
+      media.classList.add('ed-hero-banner-missing');
+      stack.remove();
+    }, { once: true });
 
     stack.appendChild(image);
     media.appendChild(stack);
@@ -457,6 +467,9 @@ import { CATALOG_FALLBACK_PRODUCTS } from './catalog-fallback-data.js';
     overrideProductImages();
     initMutationWatch();
     initScrollController();
+    // Paint the hero banner before the catalogue request so the opening image
+    // never waits on the API.
+    buildHero();
     window.addEventListener('pagehide', destroy, { once: true });
 
     try {

@@ -58,6 +58,12 @@ async function loadCurrentUser() {
 function renderHero(products) {
   if (!heroMedia) return;
 
+  // In the editorial layout the opening cover is owned by
+  // js/editorial-redesign.js, which paints a single local banner up front. Do
+  // not rebuild the legacy collage here, because it empties the hero and makes
+  // the cover wait on (or disappear with) the catalogue request.
+  if (document.documentElement.classList.contains('ed-redesign')) return;
+
   const withImages = products.filter((product) => product.imageUrl).slice(0, 3);
   heroMedia.innerHTML = '';
   heroMedia.classList.remove('is-empty');

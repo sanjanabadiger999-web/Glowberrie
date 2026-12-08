@@ -705,6 +705,26 @@ html.ed-redesign .hero.ed-hero #heroMedia::after {
     linear-gradient(0deg, rgba(248, 241, 232, 0.86) 0%, rgba(248, 241, 232, 0.42) 14%, rgba(248, 241, 232, 0) 32%);
 }
 
+/* If the opening banner file cannot be fetched, keep a composed editorial
+   plate in its place rather than an empty column. */
+html.ed-redesign .hero.ed-hero #heroMedia.ed-hero-banner-missing {
+  min-height: clamp(260px, 42vh, 420px);
+  border: 1px solid var(--gb-gold-line);
+  background: var(--gb-rose-soft);
+}
+
+html.ed-redesign .hero.ed-hero #heroMedia.ed-hero-banner-missing::after {
+  content: "The quiet art of glowing skin";
+  display: grid;
+  place-items: center;
+  padding: 0 8%;
+  font-family: var(--gb-serif);
+  font-size: clamp(22px, 3vw, 34px);
+  font-style: italic;
+  color: var(--gb-burgundy);
+  background: none;
+}
+
 .ed-hero-scroll {
   display: inline-flex;
   align-items: center;
@@ -878,6 +898,7 @@ html.ed-redesign .hero.ed-hero .hero-actions .btn:first-child:hover::after {
   html.ed-redesign .hero.ed-hero .hero-accent,
   html.ed-redesign .hero.ed-hero .ed-hero-scroll,
   html.ed-redesign .hero.ed-hero .hero-inner::before,
+  html.ed-redesign .hero.ed-hero #heroMedia,
   html.ed-redesign .hero.ed-hero #heroMedia::before,
   .ed-hero-media-stack,
   .ed-hero-banner {
