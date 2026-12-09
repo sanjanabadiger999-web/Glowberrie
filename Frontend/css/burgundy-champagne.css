@@ -869,9 +869,12 @@ html.ed-redesign .hero.ed-hero .ed-hero-scroll {
   animation: gb-hero-fade 1.2s ease 1s both;
 }
 
-/* The banner fades up as one clean plate, then breathes very slowly. */
+/* The banner must always be visible. An entrance fade is nice when it runs,
+   but a paused or background tab can leave the animation at opacity 0 and the
+   hero looks empty. The slow breathing on .ed-hero-banner still supplies
+   motion, so the plate itself stays at full opacity. */
 .ed-hero-media-stack {
-  animation: gb-hero-fade 1.4s ease 0.1s both;
+  opacity: 1 !important;
 }
 
 .ed-hero-banner {
