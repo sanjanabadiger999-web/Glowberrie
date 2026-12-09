@@ -2739,3 +2739,150 @@ html.ed-redesign .hero.ed-hero #heroMedia:not(.ed-hero-banner-missing)::after {
     linear-gradient(180deg, rgba(248, 241, 232, 0.2) 0%, rgba(248, 241, 232, 0) 10%),
     linear-gradient(0deg, rgba(248, 241, 232, 0.28) 0%, rgba(248, 241, 232, 0) 8%) !important;
 }
+
+/* ------------------------------------------------------------
+   Homepage polish
+   ------------------------------------------------------------ */
+
+/* The large wordmark is a watermark, not a heading. Lift it just enough to
+   give the top of the hero structure without competing with the headline. */
+.ed-hero-wordmark {
+  color: transparent;
+  -webkit-text-stroke: 1.15px rgba(114, 47, 67, 0.24);
+  opacity: calc(0.82 - var(--ed-hero-progress, 0) * 0.62);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Ground the transparent product plate. A drop-shadow follows the cut-out
+   itself instead of drawing a rectangle over the photograph. */
+.ed-hero-banner {
+  filter: saturate(0.96) contrast(1.02)
+    drop-shadow(0 26px 30px rgba(41, 35, 33, 0.12));
+}
+
+.hero-assurance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--gb-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gb-muted);
+}
+
+.hero-assurance li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-assurance li::before {
+  content: "";
+  width: 16px;
+  height: 1px;
+  background: var(--gb-gold);
+}
+
+/* Give every category photograph the same quiet card so mixed product
+   crops read as one shelf rather than eight different sources. */
+.ed-categories .ed-cat-item-media {
+  padding: 14px;
+  background: var(--gb-white);
+  border: 1px solid var(--gb-gold-line-soft);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ed-categories .ed-cat-item:hover .ed-cat-item-media,
+.ed-categories .ed-cat-item:focus-visible .ed-cat-item-media {
+  border-color: var(--gb-gold);
+  box-shadow: var(--gb-shadow-sm);
+  transform: translateY(-3px);
+}
+
+.ed-categories .ed-cat-item span {
+  transition: color 0.25s ease;
+}
+
+.ed-categories .ed-cat-item:hover span {
+  color: var(--gb-burgundy);
+}
+
+/* Show the whole product on a card instead of cropping the bottle, and give
+   the price a quiet rule so the card reads top to bottom. */
+html.ed-redesign #productGrid .product-image {
+  object-fit: contain;
+  padding: 7%;
+}
+
+html.ed-redesign #productGrid .price-block {
+  width: 100%;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gb-gold-line-soft);
+}
+
+html.ed-redesign #productGrid .view-details::after {
+  content: "\2192";
+  display: inline-block;
+  margin-left: 7px;
+  transition: transform 0.25s ease;
+}
+
+html.ed-redesign #productGrid .view-details:hover::after {
+  transform: translateX(3px);
+}
+
+/* Number the three editorial ideas so the row reads like an index. */
+.ed-editorial-grid {
+  counter-reset: ed-card;
+}
+
+.ed-editorial-card {
+  counter-increment: ed-card;
+  position: relative;
+  padding-top: 30px;
+}
+
+.ed-editorial-card::before {
+  content: "0" counter(ed-card);
+  position: absolute;
+  top: 8px;
+  right: 0;
+  font-family: var(--gb-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--gb-burgundy);
+}
+
+/* The FAQ has room for a proper two-column layout on desktop; the heading
+   stays in view while the answers open beside it. */
+@media (min-width: 960px) {
+  html.ed-redesign .ed-faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+    align-items: start;
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  html.ed-redesign .ed-faq .ed-section-head {
+    display: block;
+    position: sticky;
+    top: 112px;
+    margin: 0;
+    max-width: none;
+  }
+
+  html.ed-redesign .ed-faq-list {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+}
