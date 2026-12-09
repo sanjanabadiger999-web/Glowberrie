@@ -2865,3 +2865,309 @@ html.ed-redesign #productGrid .view-details:hover::after {
     margin: 0;
   }
 }
+
+/* ------------------------------------------------------------
+   Bold opening: a deep burgundy stage with cream type
+   ------------------------------------------------------------ */
+
+html.ed-redesign .hero.ed-hero {
+  background: var(--gb-burgundy);
+  border-bottom: 1px solid var(--gb-gold-line);
+}
+
+/* The copy panel stays the same burgundy as the stage, so it is invisible but
+   still protects the type from the product plate behind it. */
+html.ed-redesign .hero.ed-hero .hero-inner > div:not(.ed-hero-wordmark):not(.hero-media) {
+  color: var(--gb-champagne);
+  background: linear-gradient(
+    100deg,
+    rgba(114, 47, 67, 0.99) 0%,
+    rgba(114, 47, 67, 0.96) 52%,
+    rgba(114, 47, 67, 0.62) 80%,
+    rgba(114, 47, 67, 0) 100%
+  );
+}
+
+html.ed-redesign .hero.ed-hero .hero-eyebrow {
+  color: var(--gb-gold);
+  border-left-color: var(--gb-gold);
+}
+
+html.ed-redesign .hero.ed-hero h1 {
+  color: var(--gb-champagne);
+}
+
+html.ed-redesign .hero.ed-hero h1 em {
+  color: var(--gb-gold);
+}
+
+html.ed-redesign .hero.ed-hero .hero-copy {
+  color: rgba(248, 241, 232, 0.76);
+}
+
+html.ed-redesign .hero.ed-hero .hero-accent {
+  background: var(--gb-gold);
+}
+
+html.ed-redesign .hero.ed-hero .hero-actions .btn {
+  color: var(--gb-burgundy-dark);
+  background: var(--gb-champagne);
+  border-color: var(--gb-champagne);
+}
+
+html.ed-redesign .hero.ed-hero .hero-actions .btn:hover {
+  color: var(--gb-burgundy-dark);
+  background: var(--gb-white);
+  border-color: var(--gb-white);
+}
+
+html.ed-redesign .hero.ed-hero .hero-actions .btn.outline {
+  color: var(--gb-champagne);
+  background: transparent;
+  border-color: rgba(248, 241, 232, 0.58);
+}
+
+html.ed-redesign .hero.ed-hero .hero-actions .btn.outline:hover {
+  color: var(--gb-burgundy-dark);
+  background: var(--gb-gold);
+  border-color: var(--gb-gold);
+}
+
+html.ed-redesign .hero.ed-hero .hero-assurance {
+  color: rgba(248, 241, 232, 0.74);
+}
+
+html.ed-redesign .hero.ed-hero .hero-assurance li::before {
+  background: var(--gb-gold);
+}
+
+html.ed-redesign .hero.ed-hero .ed-hero-wordmark {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(248, 241, 232, 0.2);
+  text-shadow: none;
+}
+
+html.ed-redesign .hero.ed-hero .ed-hero-scroll {
+  color: rgba(248, 241, 232, 0.68);
+}
+
+html.ed-redesign .hero.ed-hero .ed-hero-scroll::before {
+  background: var(--gb-gold);
+}
+
+/* Keep the plate feather in the stage colour so no cream wash crosses the
+   product, while the outer edge still melts into the page. */
+html.ed-redesign .hero.ed-hero #heroMedia:not(.ed-hero-banner-missing)::after {
+  background:
+    linear-gradient(180deg, rgba(114, 47, 67, 0.5) 0%, rgba(114, 47, 67, 0) 9%),
+    linear-gradient(0deg, rgba(114, 47, 67, 0.5) 0%, rgba(114, 47, 67, 0) 7%) !important;
+}
+
+html.ed-redesign .hero.ed-hero .ed-hero-banner {
+  filter: saturate(1) contrast(1.02)
+    drop-shadow(0 30px 42px rgba(24, 10, 14, 0.42));
+}
+
+/* On a phone the plate sits under the copy instead of behind it, so the
+   product stays fully visible on the burgundy stage. */
+@media (max-width: 720px) {
+  html.ed-redesign .hero.ed-hero {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  html.ed-redesign .hero.ed-hero .hero-inner {
+    position: relative;
+    min-height: 0;
+    padding-bottom: 44px;
+    overflow: visible;
+  }
+
+  html.ed-redesign .hero.ed-hero .hero-inner > div:not(.ed-hero-wordmark):not(.hero-media) {
+    grid-row: 1;
+  }
+
+  html.ed-redesign .hero.ed-hero #heroMedia {
+    position: relative;
+    inset: auto;
+    grid-row: 2;
+    width: 100%;
+    height: auto;
+    margin: 26px 0 0;
+    aspect-ratio: 1213 / 880;
+  }
+}
+
+/* ------------------------------------------------------------
+   Featured product spotlight
+   ------------------------------------------------------------ */
+
+.ed-featured {
+  display: none;
+  background: var(--gb-white);
+  border-bottom: 1px solid var(--gb-gold-line);
+}
+
+.ed-featured[hidden] {
+  display: none !important;
+}
+
+.ed-featured.is-ready {
+  display: block;
+}
+
+.ed-featured-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 104px) clamp(18px, 4vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+}
+
+.ed-featured-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 600px;
+  background: var(--gb-champagne);
+  border: 1px solid var(--gb-gold-line);
+  overflow: hidden;
+}
+
+.ed-featured-media::before {
+  content: "01";
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 20px;
+  font-family: var(--gb-serif);
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-style: italic;
+  line-height: 1;
+  color: var(--gb-burgundy);
+  opacity: 0.5;
+}
+
+.ed-featured-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8%;
+}
+
+.ed-featured-copy {
+  max-width: 520px;
+}
+
+.ed-featured-copy .hero-eyebrow {
+  display: inline-block;
+  padding-left: 14px;
+  border-left: 2px solid var(--gb-gold);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--gb-burgundy);
+}
+
+.ed-featured-copy h2 {
+  margin: 18px 0 0;
+  font-family: var(--gb-serif);
+  font-size: clamp(40px, 4.6vw, 68px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--gb-espresso);
+}
+
+.ed-featured-copy h2 em {
+  font-style: italic;
+  color: var(--gb-burgundy);
+}
+
+.ed-featured-lede {
+  margin: 22px 0 0;
+  max-width: 42ch;
+  font-family: var(--gb-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--gb-muted);
+}
+
+.ed-featured-product {
+  display: grid;
+  gap: 8px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--gb-gold-line-soft);
+}
+
+.ed-featured-cat {
+  font-family: var(--gb-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gb-burgundy);
+}
+
+.ed-featured-name {
+  margin: 0;
+  font-family: var(--gb-serif);
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--gb-espresso);
+}
+
+.ed-featured-price {
+  font-family: var(--gb-serif);
+  font-size: 24px;
+  color: var(--gb-burgundy);
+}
+
+.ed-featured-price:empty {
+  display: none;
+}
+
+.ed-featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 28px;
+}
+
+.ed-featured-all {
+  font-family: var(--gb-sans);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--gb-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--gb-gold-line);
+  text-underline-offset: 4px;
+}
+
+.ed-featured-all:hover {
+  color: var(--gb-burgundy);
+  text-decoration-color: var(--gb-burgundy);
+}
+
+@media (max-width: 860px) {
+  .ed-featured-inner {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .ed-featured-media {
+    aspect-ratio: 1 / 1;
+    max-height: none;
+  }
+
+  .ed-featured-copy {
+    max-width: none;
+  }
+}
+
