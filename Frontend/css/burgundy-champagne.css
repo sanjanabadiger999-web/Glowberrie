@@ -2871,8 +2871,17 @@ html.ed-redesign #productGrid .view-details:hover::after {
    ------------------------------------------------------------ */
 
 html.ed-redesign .hero.ed-hero {
+  height: 100svh;
+  min-height: 100svh;
   background: var(--gb-burgundy);
   border-bottom: 1px solid var(--gb-gold-line);
+  overflow: clip;
+}
+
+html.ed-redesign .hero.ed-hero .hero-inner {
+  min-height: 100svh;
+  height: 100svh;
+  padding-bottom: 40px;
 }
 
 /* The copy panel stays the same burgundy as the stage, so it is invisible but
@@ -2978,6 +2987,7 @@ html.ed-redesign .hero.ed-hero .ed-hero-banner {
 
   html.ed-redesign .hero.ed-hero .hero-inner {
     position: relative;
+    height: auto;
     min-height: 0;
     padding-bottom: 44px;
     overflow: visible;
@@ -2996,4 +3006,39 @@ html.ed-redesign .hero.ed-hero .ed-hero-banner {
     margin: 26px 0 0;
     aspect-ratio: 1213 / 880;
   }
+}
+
+
+/* ------------------------------------------------------------
+   One-slide burgundy opening
+   ------------------------------------------------------------
+   The hero stage is exactly one viewport tall, so the burgundy
+   background ends with the slide instead of trailing below the
+   content into the category section.
+
+   The legacy pastel glows from advanced.css (lavender #d9c9ec and
+   sage #cfd9b6) are not part of the Burgundy & Champagne palette
+   and tinted the stage in colours the brand does not use, so they
+   are switched off on the editorial home hero only.
+
+   The page backdrop is set to champagne so the colour never
+   changes to grey below the footer, for example on overscroll.
+   ------------------------------------------------------------ */
+
+html.ed-redesign .hero.ed-hero::before,
+html.ed-redesign .hero.ed-hero::after {
+  content: none;
+  display: none;
+  animation: none;
+}
+
+/* The stage is exactly one slide now, so there is no pinned scroll distance
+   left for the hero parallax. Keep the watermark and banner steady instead
+   of letting their fade snap the moment the page starts to move. */
+html.ed-redesign #edHeroStage {
+  --ed-hero-progress: 0 !important;
+}
+
+html.ed-redesign {
+  background: var(--gb-champagne);
 }
