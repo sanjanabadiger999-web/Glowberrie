@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; Data Protection | GlowBerrie</title>
+  <meta name="description" content="A transparent overview of the security measures and limitations of the GlowBerrie store.">
+  <meta name="theme-color" content="#722F43">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/legal-pages.css">
+  <link rel="stylesheet" href="/css/a11y-toolbar.css">
+  <link rel="stylesheet" href="/css/consent-notice.css">
+</head>
+<body class="gb-legal-page">
+  <a class="gb-legal-skip" href="#gb-legal-main">Skip to main content</a>
+
+  <div class="gb-consent-notice" data-gb-consent>
+    <div class="gb-consent-inner">
+      <p class="gb-consent-text">GlowBerrie uses essential browser storage to keep you signed in and to remember this notice. It does not use advertising or analytics cookies. Read the <a href="/cookie-policy.html">Cookie &amp; Local Storage Policy</a>.</p>
+      <div class="gb-consent-actions">
+        <a class="gb-consent-btn" href="/cookie-policy.html">Read policy</a>
+        <button type="button" class="gb-consent-btn gb-consent-dismiss" data-gb-consent-dismiss>Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="gb-legal-header">
+    <div class="gb-legal-header-inner">
+      <a class="gb-legal-brand" href="/home.html">GlowBerrie<small>Care &amp; Clarity</small></a>
+      <nav class="gb-legal-nav" aria-label="Policy pages">
+        <a href="/home.html">Home</a>
+        <a href="/cookie-policy.html">Cookies</a>
+        <a href="/privacy-choices.html">Privacy choices</a>
+        <a href="/security.html" aria-current="page">Security</a>
+        <a href="/accessibility.html">Accessibility</a>
+        <a href="/refund-policy.html">Refunds</a>
+        <a href="/shipping-policy.html">Shipping</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="gb-legal-main" class="gb-legal-shell">
+    <p class="gb-legal-eyebrow">Policy &amp; transparency</p>
+    <h1>Security &amp; Data Protection</h1>
+    <p class="gb-legal-updated">Draft version: 12 December 2026 &middot; Requires security, legal, and business review</p>
+
+    <aside class="gb-legal-callout gb-legal-callout-review" aria-label="Review notice">
+      <span class="gb-legal-callout-title">Review required before publication</span>
+      <p>This page describes safeguards that are present in the current implementation and identifies safeguards that must be verified before they are claimed. It is not a certification and does not guarantee that the store is free from risk. Items in <span class="gb-legal-placeholder">[square brackets]</span> are placeholders.</p>
+    </aside>
+
+    <nav class="gb-legal-toc" data-gb-toc hidden aria-label="On this page">
+      <p class="gb-legal-toc-title">On this page</p>
+    </nav>
+
+    <h2 id="approach">1. Our approach</h2>
+    <p>GlowBerrie uses a Spring Boot backend, a Vite frontend, MySQL, and JWT-based authentication. The store handles account, order, and payment-related data, so security is treated as an ongoing operational responsibility rather than a one-time feature.</p>
+    <p>No internet-connected service can promise absolute security. This page explains what is currently implemented, what depends on deployment configuration, and what still needs independent review.</p>
+
+    <h2 id="authentication">2. Authentication and sessions</h2>
+    <ul>
+      <li>Users sign in through the GlowBerrie authentication service.</li>
+      <li>The backend issues a short-lived JWT access token and a longer-lived refresh token. The current defaults are 30 minutes and 7 days respectively.</li>
+      <li>The frontend sends the access token as a Bearer token on API requests and also keeps the tokens in browser local storage so a session survives page reloads.</li>
+      <li>The backend additionally sets an HttpOnly <code>accessToken</code> cookie for browser compatibility.</li>
+      <li>Refresh tokens are rotated and can be revoked by the backend. Logging out clears the tokens held by the browser.</li>
+      <li>Passwords are handled by the authentication service; the store does not store plain-text passwords in browser storage.</li>
+    </ul>
+    <p>Any token kept in browser storage can be exposed if a device is compromised or a malicious script is able to run in the browser. The business should review whether the current storage approach is appropriate for its risk profile and deployment.</p>
+
+    <h2 id="payments">3. Payment data</h2>
+    <p>Online payments are processed through Razorpay Checkout. GlowBerrie does not receive or store full card numbers, CVV codes, or card PINs in its own application database. The payment record used by the store holds transaction metadata such as Razorpay identifiers, amount, currency, status, method, and the provider response needed to reconcile the order.</p>
+    <p>Payment security also depends on Razorpay&rsquo;s systems and on the business&rsquo;s Razorpay account configuration. The business must verify its merchant settings, webhook verification, and production credentials before accepting live payments.</p>
+
+    <h2 id="transport">4. Data in transit</h2>
+    <p>A production deployment should serve the store and API over HTTPS and should use secure cookie settings. Local development may use HTTP on the loopback address. At the time of this draft, production HTTPS configuration has not been independently verified from this repository alone.</p>
+    <p>Before launch, the business should confirm that TLS is enforced, that mixed-content requests are eliminated, and that the production CORS allow-list contains only the real storefront origins.</p>
+
+    <h2 id="storage">5. Data at rest and hosting</h2>
+    <p>Account, order, cart, review, and payment-metadata records are stored in a MySQL database. Encryption at rest, backup encryption, network isolation, and administrative access controls depend on the database host and hosting provider.</p>
+    <p>Placeholders for verification: hosting provider <span class="gb-legal-placeholder">[provider name]</span>; database provider <span class="gb-legal-placeholder">[provider name]</span>; backup retention <span class="gb-legal-placeholder">[retention period]</span>; administrative access review <span class="gb-legal-placeholder">[frequency]</span>. These must be confirmed before any encryption or retention claim is published.</p>
+
+    <h2 id="access">6. Access controls</h2>
+    <p>The store includes a separate administrative area and uses role-based authorization in the backend. Access to production systems, environment variables, database credentials, and payment keys should be limited to authorized personnel and reviewed regularly.</p>
+    <p>The business should maintain an access list, remove access promptly when roles change, and avoid sharing administrator accounts. No specific access-review frequency is claimed until one is formally adopted.</p>
+
+    <h2 id="reporting">7. Reporting a security concern</h2>
+    <p>If you believe you have found a vulnerability, please contact <span class="gb-legal-placeholder">[security contact email]</span>. A machine-readable contact file is published at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</p>
+    <p>Please include enough detail to reproduce the issue, and do not access, change, or download data that does not belong to you. GlowBerrie does not currently operate a paid bug-bounty programme, and this page does not promise a reward or a specific response time.</p>
+
+    <h2 id="not-claimed">8. What this page does not claim</h2>
+    <ul>
+      <li>It does not claim ISO 27001, SOC 2, PCI DSS, or any other certification.</li>
+      <li>It does not claim that the store has been penetration-tested or independently audited.</li>
+      <li>It does not claim that encryption at rest, backup encryption, or a particular recovery objective is in place until the hosting configuration is verified.</li>
+      <li>It does not guarantee that a security incident will not occur.</li>
+    </ul>
+
+    <h2 id="incidents">9. Incident response</h2>
+    <p>The business should maintain an incident-response procedure that covers containment, investigation, notification obligations, and remediation. Notification timelines and decision-makers are placeholders: <span class="gb-legal-placeholder">[incident-response owner and timelines]</span>.</p>
+
+    <h2 id="contact">10. Contact</h2>
+    <p>Security and privacy questions can be sent through the <a href="/contact.html">Contact &amp; Grievance Redressal page</a>. Please do not send passwords, one-time codes, card numbers, or CVV codes by email.</p>
+
+    <div class="gb-legal-actions">
+      <button type="button" class="gb-legal-btn gb-legal-btn-secondary" data-gb-print hidden>Print this page</button>
+      <button type="button" class="gb-legal-btn gb-legal-btn-secondary" data-gb-back-to-top hidden>Back to top</button>
+    </div>
+  </main>
+
+  <footer class="gb-legal-footer">
+    <div class="gb-legal-footer-inner">
+      <div>
+        <p class="gb-legal-footer-brand">GlowBerrie</p>
+        <p class="gb-legal-footer-note">Skincare and beauty, thoughtfully selected. These policy pages are independent additions and do not change the existing shop pages.</p>
+        <p class="gb-legal-footer-note">Business: <span class="gb-legal-placeholder">[registered business name]</span><br>Address: <span class="gb-legal-placeholder">[registered address]</span></p>
+      </div>
+      <div>
+        <h2>Policies</h2>
+        <ul>
+          <li><a href="/cookie-policy.html">Cookie &amp; Local Storage</a></li>
+          <li><a href="/privacy-choices.html">Privacy Rights</a></li>
+          <li><a href="/refund-policy.html">Refund &amp; Cancellation</a></li>
+          <li><a href="/shipping-policy.html">Shipping &amp; Delivery</a></li>
+          <li><a href="/security.html">Security &amp; Data Protection</a></li>
+          <li><a href="/accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help &amp; site</h2>
+        <ul>
+          <li><a href="/contact.html">Contact &amp; Grievance</a></li>
+          <li><a href="/privacy-policy.html">Privacy Policy (existing)</a></li>
+          <li><a href="/terms-and-conditions.html">Terms &amp; Conditions (existing)</a></li>
+          <li><a href="/home.html">Shop home</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="gb-legal-footer-bottom">
+      <span>&copy; <span data-gb-year>2026</span> GlowBerrie. All rights reserved.</span>
+      <span>Policy pages require legal review before publication.</span>
+    </div>
+  </footer>
+
+  <div class="gb-a11y-toolbar" data-gb-a11y>
+    <button type="button" class="gb-a11y-toggle" data-gb-a11y-toggle aria-expanded="false" aria-controls="gb-a11y-panel">Accessibility</button>
+    <div class="gb-a11y-panel" id="gb-a11y-panel" data-gb-a11y-panel role="dialog" aria-label="Accessibility options" hidden>
+      <h2 class="gb-a11y-title">Accessibility options</h2>
+      <div class="gb-a11y-row">
+        <span class="gb-a11y-label" id="gb-a11y-text-label">Text size</span>
+        <span role="group" aria-labelledby="gb-a11y-text-label">
+          <button type="button" class="gb-a11y-btn" data-gb-a11y-text="decrease" aria-label="Decrease text size">A&minus;</button>
+          <button type="button" class="gb-a11y-btn" data-gb-a11y-text="reset" aria-label="Reset text size">A</button>
+          <button type="button" class="gb-a11y-btn" data-gb-a11y-text="increase" aria-label="Increase text size">A+</button>
+        </span>
+      </div>
+      <button type="button" class="gb-a11y-btn gb-a11y-block" data-gb-a11y-option="contrast" aria-pressed="false">High contrast</button>
+      <button type="button" class="gb-a11y-btn gb-a11y-block" data-gb-a11y-option="motion" aria-pressed="false">Reduce motion</button>
+      <button type="button" class="gb-a11y-btn gb-a11y-block" data-gb-a11y-option="underline" aria-pressed="false">Underline links</button>
+      <button type="button" class="gb-a11y-btn gb-a11y-block gb-a11y-reset" data-gb-a11y-reset>Reset all preferences</button>
+      <p class="gb-a11y-status" data-gb-a11y-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="/js/legal-pages.js" defer></script>
+  <script src="/js/a11y-toolbar.js" defer></script>
+  <script src="/js/consent-notice.js" defer></script>
+</body>
+</html>

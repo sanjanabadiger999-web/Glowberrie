@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility Statement | GlowBerrie</title>
+  <meta name="description" content="GlowBerrie's accessibility aims, the accessibility toolbar, known limitations, and how to give feedback.">
+  <meta name="theme-color" content="#722F43">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/legal-pages.css">
+  <link rel="stylesheet" href="/css/a11y-toolbar.css">
+  <link rel="stylesheet" href="/css/consent-notice.css">
+</head>
+<body class="gb-legal-page">
+  <a class="gb-legal-skip" href="#gb-legal-main">Skip to main content</a>
+
+  <div class="gb-consent-notice" data-gb-consent>
+    <div class="gb-consent-inner">
+      <p class="gb-consent-text">GlowBerrie uses essential browser storage to keep you signed in and to remember this notice. It does not use advertising or analytics cookies. Read the <a href="/cookie-policy.html">Cookie &amp; Local Storage Policy</a>.</p>
+      <div class="gb-consent-actions">
+        <a class="gb-consent-btn" href="/cookie-policy.html">Read policy</a>
+        <button type="button" class="gb-consent-btn gb-consent-dismiss" data-gb-consent-dismiss>Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="gb-legal-header">
+    <div class="gb-legal-header-inner">
+      <a class="gb-legal-brand" href="/home.html">GlowBerrie<small>Care &amp; Clarity</small></a>
+      <nav class="gb-legal-nav" aria-label="Policy pages">
+        <a href="/home.html">Home</a>
+        <a href="/cookie-policy.html">Cookies</a>
+        <a href="/privacy-choices.html">Privacy choices</a>
+        <a href="/security.html">Security</a>
+        <a href="/accessibility.html" aria-current="page">Accessibility</a>
+        <a href="/refund-policy.html">Refunds</a>
+        <a href="/shipping-policy.html">Shipping</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="gb-legal-main" class="gb-legal-shell">
+    <p class="gb-legal-eyebrow">Policy &amp; transparency</p>
+    <h1>Accessibility Statement</h1>
+    <p class="gb-legal-updated">Draft version: 12 December 2026 &middot; Requires accessibility and business review</p>
+
+    <aside class="gb-legal-callout gb-legal-callout-review" aria-label="Review notice">
+      <span class="gb-legal-callout-title">Review required before publication</span>
+      <p>This statement describes the accessibility work added on these new policy pages. It does not claim full conformance with any standard, and the existing shop pages were not modified in this phase. Items in <span class="gb-legal-placeholder">[square brackets]</span> are placeholders.</p>
+    </aside>
+
+    <nav class="gb-legal-toc" data-gb-toc hidden aria-label="On this page">
+      <p class="gb-legal-toc-title">On this page</p>
+    </nav>
+
+    <h2 id="commitment">1. Our commitment</h2>
+    <p>GlowBerrie aims to make its store usable by as many people as possible, including people who use a keyboard, a screen reader, a magnification tool, or reduced-motion settings. We use the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA as a design target.</p>
+    <p>This is an aim, not a claim of full conformance. The store has not been independently audited, and accessibility is an ongoing process.</p>
+
+    <h2 id="features">2. Accessibility features on these policy pages</h2>
+    <ul>
+      <li>A &ldquo;skip to main content&rdquo; link that appears when it receives keyboard focus.</li>
+      <li>Semantic headings, landmarks, lists, and tables with header cells.</li>
+      <li>A visible focus indicator for keyboard users.</li>
+      <li>An independent accessibility toolbar with text-size adjustment, high contrast, reduced motion, underlined links, and reset controls.</li>
+      <li>Support for the operating system&rsquo;s reduced-motion preference through CSS media queries.</li>
+      <li>Responsive layouts that reflow on narrow screens and tables that scroll horizontally instead of forcing the page wider.</li>
+      <li>A print-friendly stylesheet that hides navigation and toolbar controls.</li>
+      <li>No time limits, autoplay, flashing content, or moving carousels on these policy pages.</li>
+    </ul>
+
+    <h2 id="toolbar">3. Using the accessibility toolbar</h2>
+    <p>The <strong>Accessibility</strong> button is fixed near the bottom-right corner of the page. It opens a panel with these options:</p>
+    <ul>
+      <li><strong>Text size:</strong> increase, decrease, or reset the body text and headings.</li>
+      <li><strong>High contrast:</strong> switch to a black background with white and yellow text.</li>
+      <li><strong>Reduce motion:</strong> remove animations and transitions inside the policy content.</li>
+      <li><strong>Underline links:</strong> add underlines to links in the policy content.</li>
+      <li><strong>Reset all preferences:</strong> return every option to its default.</li>
+    </ul>
+    <p>Your choices are saved in browser local storage under <code>gb-a11y-preferences</code>. They are not sent to the server. The toolbar can be operated with a keyboard: <kbd>Tab</kbd> moves between controls, <kbd>Enter</kbd> or <kbd>Space</kbd> activates them, and <kbd>Escape</kbd> closes the panel.</p>
+    <p>The toolbar currently appears only on these new policy pages. It has not been added to the existing shop pages.</p>
+
+    <h2 id="limitations">4. Known limitations</h2>
+    <ul>
+      <li>The existing shop pages, including home, product, cart, login, signup, profile, orders, and admin pages, were outside the scope of this phase and may contain accessibility barriers.</li>
+      <li>The Razorpay Checkout experience is provided by a third party and is not controlled by GlowBerrie.</li>
+      <li>These pages have not yet been tested with a broad matrix of screen readers, speech-input tools, or older browsers.</li>
+      <li>Some policy content is still marked with placeholders and will change after business and legal review.</li>
+      <li>Third-party fonts or images may fail to load on slow connections; text content remains available without them.</li>
+    </ul>
+
+    <h2 id="standards">5. Technical approach</h2>
+    <p>These pages use standard HTML landmarks, labelled controls, visible focus styles, sufficient colour contrast for normal text, and CSS that respects reduced-motion preferences. The accessibility toolbar stores preferences locally and does not require an account.</p>
+    <p>Testing performed during implementation was limited to a current Chromium-based browser at desktop and narrow viewport widths. Broader assistive-technology testing is pending.</p>
+
+    <h2 id="feedback">6. Feedback and alternative access</h2>
+    <p>If you meet a barrier, please tell us what page you were on, what you were trying to do, and which browser or assistive technology you used. Contact <span class="gb-legal-placeholder">[accessibility contact email]</span> or use the <a href="/contact.html">Contact &amp; Grievance Redressal page</a>.</p>
+    <p>We aim to acknowledge accessibility feedback within <span class="gb-legal-placeholder">[number] working days</span> and to agree a practical next step. This timeline is a placeholder until the business adopts a service standard.</p>
+
+    <h2 id="review">7. Review and updates</h2>
+    <p>This statement should be reviewed when the existing pages are updated, when a formal accessibility audit is completed, or when the business adopts a published accessibility policy. The draft date at the top will change when that review happens.</p>
+
+    <div class="gb-legal-actions">
+      <button type="button" class="gb-legal-btn gb-legal-btn-secondary" data-gb-print hidden>Print this page</button>
+      <button type="button" class="gb-legal-btn gb-legal-btn-secondary" data-gb-back-to-top hidden>Back to top</button>
+    </div>
+  </main>
+
+  <footer class="gb-legal-footer">
+    <div class="gb-legal-footer-inner">
+      <div>
+        <p class="gb-legal-footer-brand">GlowBerrie</p>
+        <p class="gb-legal-footer-note">Skincare and beauty, thoughtfully selected. These policy pages are independent additions and do not change the existing shop pages.</p>
+        <p class="gb-legal-footer-note">Business: <span class="gb-legal-placeholder">[registered business name]</span><br>Address: <span class="gb-legal-placeholder">[registered address]</span></p>
+      </div>
+      <div>
+        <h2>Policies</h2>
+        <ul>
+          <li><a href="/cookie-policy.html">Cookie &amp; Local Storage</a></li>
+          <li><a href="/privacy-choices.html">Privacy Rights</a></li>
+          <li><a href="/refund-policy.html">Refund &amp; Cancellation</a></li>
+          <li><a href="/shipping-policy.html">Shipping &amp; Delivery</a></li>
+          <li><a href="/security.html">Security &amp; Data Protection</a></li>
+          <li><a href="/accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help &amp; site</h2>
+        <ul>
+          <li><a href="/contact.html">Contact &amp; Grievance</a></li>
+          <li><a href="/privacy-policy.html">Privacy Policy (existing)</a></li>
+          <li><a href="/terms-and-conditions.html">Terms &amp; Conditions (existing)</a></li>
+          <li><a href="/home.html">Shop home</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="gb-legal-footer-bottom">
+      <span>&copy; <span data-gb-year>2026</span> GlowBerrie. All rights reserved.</span>
+      <span>Policy pages require legal review before publication.</span>
+    </div>
+  </footer>
+
+  <div class="gb-a11y-toolbar" data-gb-a11y>
+    <button type="button" class="gb-a11y-toggle" data-gb-a11y-toggle aria-expanded="false" aria-controls="gb-a11y-panel">Accessibility</button>
+    <div class="gb-a11y-panel" id="gb-a11y-panel" data-gb-a11y-panel role="dialog" aria-label="Accessibility options" hidden>
+      <h2 class="gb-a11y-title">Accessibility options</h2>
+      <div class="gb-a11y-row">
+        <span class="gb-a11y-label" id="gb-a11y-text-label">Text size</span>
+        <span role="group" aria-labelledby="gb-a11y-text-label">
+          <button type="button" class="gb-a11y-btn" data-gb-a11y-text="decrease" aria-label="Decrease text size">A&minus;</button>
+          <button type="button" class="gb-a11y-btn" data-gb-a11y-text="reset" aria-label="Reset text size">A</button>
+          <button type="button" class="gb-a11y-btn" data-gb-a11y-text="increase" aria-label="Increase text size">A+</button>
+        </span>
+      </div>
+      <button type="button" class="gb-a11y-btn gb-a11y-block" data-gb-a11y-option="contrast" aria-pressed="false">High contrast</button>
+      <button type="button" class="gb-a11y-btn gb-a11y-block" data-gb-a11y-option="motion" aria-pressed="false">Reduce motion</button>
+      <button type="button" class="gb-a11y-btn gb-a11y-block" data-gb-a11y-option="underline" aria-pressed="false">Underline links</button>
+      <button type="button" class="gb-a11y-btn gb-a11y-block gb-a11y-reset" data-gb-a11y-reset>Reset all preferences</button>
+      <p class="gb-a11y-status" data-gb-a11y-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="/js/legal-pages.js" defer></script>
+  <script src="/js/a11y-toolbar.js" defer></script>
+  <script src="/js/consent-notice.js" defer></script>
+</body>
+</html>

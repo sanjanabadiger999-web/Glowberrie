@@ -120,19 +120,9 @@ function renderCategories() {
   }
 }
 
-function describe(total) {
-  return total + ' product' + (total === 1 ? '' : 's');
-}
-
 function updateStatus() {
   if (!statusBox) return;
-  const total = currentProducts.length;
-  const withImages = currentProducts.filter((p) => p.imageUrl).length;
-  const showing = Math.min(visibleCount, total);
-  let message = describe(total) + ', ' + withImages + ' with images';
-  if (searchTerm) message += ' for "' + searchTerm + '"';
-  if (total > showing) message += ' (showing ' + showing + ' of ' + total + ')';
-  showStatus(message, false);
+  showStatus('', false);
 }
 
 function createLoadMoreControl() {

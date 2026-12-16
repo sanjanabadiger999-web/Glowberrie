@@ -1,0 +1,20 @@
+# GlowBerrie — robots.txt
+# Replace YOUR-DOMAIN.example with the production domain before deployment.
+
+User-agent: *
+Allow: /
+
+# Private and transactional areas
+Disallow: /admin
+Disallow: /admin/
+Disallow: /admin.html
+Disallow: /admin-login.html
+Disallow: /api/
+Disallow: /cart.html
+Disallow: /login.html
+Disallow: /orders.html
+Disallow: /profile.html
+Disallow: /signup.html
+
+# Public policy pages are intentionally crawlable.
+Sitemap: https://YOUR-DOMAIN.example/sitemap.xml

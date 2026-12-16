@@ -1,0 +1,250 @@
+/* ==========================================================================
+   GlowBerrie — accessibility toolbar (Phase 1, Option B)
+   --------------------------------------------------------------------------
+   Loaded only by the new independent policy pages. All classes use the
+   gb-a11y- prefix. Visual changes are scoped to html.gb-a11y-* and to the
+   .gb-legal-shell content, so nothing can leak into an existing page.
+   ========================================================================== */
+
+.gb-a11y-toolbar {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 900;
+  font-family: "Jost", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.gb-a11y-toggle {
+  appearance: none;
+  border: 1px solid #722F43;
+  background: #722F43;
+  color: #F8F1E8;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 16px 30px -18px rgba(41, 35, 33, 0.7);
+}
+
+.gb-a11y-toggle:hover {
+  background: #55202F;
+}
+
+.gb-a11y-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.6rem);
+  width: min(320px, calc(100vw - 2rem));
+  background: #FFFBF5;
+  color: #292321;
+  border: 1px solid rgba(114, 47, 67, 0.2);
+  border-radius: 0.9rem;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.45);
+  padding: 1rem;
+}
+
+.gb-a11y-panel[hidden] {
+  display: none;
+}
+
+.gb-a11y-title {
+  margin: 0 0 0.6rem;
+  font-family: "Bodoni Moda", "Didot", Georgia, serif;
+  font-size: 1.1rem;
+  color: #722F43;
+}
+
+.gb-a11y-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.55rem 0;
+}
+
+.gb-a11y-label {
+  font-size: 0.85rem;
+  color: #4A3F3B;
+}
+
+.gb-a11y-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.85rem;
+  border: 1px solid rgba(114, 47, 67, 0.35);
+  background: #FFFFFF;
+  color: #722F43;
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+  min-width: 2.4rem;
+}
+
+.gb-a11y-btn:hover {
+  background: #F3E4D6;
+}
+
+.gb-a11y-btn[aria-pressed="true"] {
+  background: #722F43;
+  color: #F8F1E8;
+  border-color: #722F43;
+}
+
+.gb-a11y-block {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 0.35rem 0;
+}
+
+.gb-a11y-reset {
+  margin-top: 0.7rem;
+  border-color: #9A6B3F;
+  color: #9A6B3F;
+}
+
+.gb-a11y-status {
+  margin: 0.6rem 0 0;
+  font-size: 0.78rem;
+  color: #6B5E58;
+  min-height: 1.2em;
+}
+
+/* ---- Text size ---------------------------------------------------------- */
+html.gb-a11y-text-lg .gb-legal-shell {
+  font-size: 1.18rem;
+}
+
+html.gb-a11y-text-xl .gb-legal-shell {
+  font-size: 1.32rem;
+}
+
+html.gb-a11y-text-lg .gb-legal-shell h1 {
+  font-size: clamp(2.3rem, 5.5vw, 3.7rem);
+}
+
+html.gb-a11y-text-xl .gb-legal-shell h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* ---- Underline links ---------------------------------------------------- */
+html.gb-a11y-underline .gb-legal-shell a {
+  text-decoration: underline !important;
+  text-underline-offset: 0.18em;
+}
+
+/* ---- Reduce motion ------------------------------------------------------ */
+html.gb-a11y-reduce-motion .gb-legal-shell *,
+html.gb-a11y-reduce-motion .gb-legal-shell *::before,
+html.gb-a11y-reduce-motion .gb-legal-shell *::after,
+html.gb-a11y-reduce-motion .gb-a11y-toolbar * {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---- High contrast ------------------------------------------------------ */
+html.gb-a11y-contrast .gb-legal-page {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+html.gb-a11y-contrast .gb-legal-header,
+html.gb-a11y-contrast .gb-legal-footer {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+html.gb-a11y-contrast .gb-legal-shell,
+html.gb-a11y-contrast .gb-legal-shell p,
+html.gb-a11y-contrast .gb-legal-shell li,
+html.gb-a11y-contrast .gb-legal-shell h1,
+html.gb-a11y-contrast .gb-legal-shell h2,
+html.gb-a11y-contrast .gb-legal-shell h3,
+html.gb-a11y-contrast .gb-legal-footer a,
+html.gb-a11y-contrast .gb-legal-nav a {
+  color: #FFFFFF !important;
+}
+
+html.gb-a11y-contrast .gb-legal-shell a {
+  color: #FFE066 !important;
+}
+
+html.gb-a11y-contrast .gb-legal-card,
+html.gb-a11y-contrast .gb-legal-callout,
+html.gb-a11y-contrast .gb-legal-toc,
+html.gb-a11y-contrast .gb-legal-table-wrap {
+  background: #111111 !important;
+  border-color: #FFFFFF !important;
+}
+
+html.gb-a11y-contrast .gb-legal-table th,
+html.gb-a11y-contrast .gb-legal-table td {
+  border-color: #FFFFFF !important;
+}
+
+html.gb-a11y-contrast .gb-legal-table thead th {
+  background: #222222 !important;
+  color: #FFFFFF !important;
+}
+
+html.gb-a11y-contrast .gb-legal-eyebrow,
+html.gb-a11y-contrast .gb-legal-updated {
+  color: #FFE066 !important;
+}
+
+html.gb-a11y-contrast .gb-a11y-toggle {
+  background: #FFE066;
+  color: #000000;
+  border-color: #FFE066;
+}
+
+html.gb-a11y-contrast .gb-a11y-panel {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+html.gb-a11y-contrast .gb-a11y-title {
+  color: #FFE066;
+}
+
+html.gb-a11y-contrast .gb-a11y-btn {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+html.gb-a11y-contrast .gb-a11y-btn[aria-pressed="true"] {
+  background: #FFE066;
+  color: #000000;
+}
+
+html.gb-a11y-contrast .gb-a11y-status {
+  color: #FFFFFF;
+}
+
+/* ---- Responsive --------------------------------------------------------- */
+@media (max-width: 560px) {
+  .gb-a11y-toolbar {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .gb-a11y-toggle {
+    padding: 0.6rem 0.85rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media print {
+  .gb-a11y-toolbar {
+    display: none !important;
+  }
+}

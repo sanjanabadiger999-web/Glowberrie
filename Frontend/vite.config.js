@@ -21,8 +21,28 @@ function adminLoginRoute() {
   };
 }
 
+function burgundyCssLastInBuild() {
+  const burgundyLink = /<link\b[^>]*href="[^"]*burgundy-champagne[^"]*\.css"[^>]*>\s*/gi;
+
+  return {
+    name: 'glowberrie-burgundy-css-last',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const links = html.match(burgundyLink);
+        if (!links) return html;
+
+        return html
+          .replace(burgundyLink, '')
+          .replace(/<\/head>/i, `${links[0].trim()}\n</head>`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [adminLoginRoute()],
+  plugins: [adminLoginRoute(), burgundyCssLastInBuild()],
   server: {
     port: 5173,
   },

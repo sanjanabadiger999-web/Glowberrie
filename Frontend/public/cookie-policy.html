@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookie &amp; Local Storage Policy | GlowBerrie</title>
+  <meta name="description" content="How GlowBerrie uses essential cookies and browser local storage, what is stored, and how to clear it.">
+  <meta name="theme-color" content="#722F43">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/legal-pages.css">
+  <link rel="stylesheet" href="/css/a11y-toolbar.css">
+  <link rel="stylesheet" href="/css/consent-notice.css">
+</head>
+<body class="gb-legal-page">
+  <a class="gb-legal-skip" href="#gb-legal-main">Skip to main content</a>
+
+  <div class="gb-consent-notice" data-gb-consent>
+    <div class="gb-consent-inner">
+      <p class="gb-consent-text">GlowBerrie uses essential browser storage to keep you signed in and to remember this notice. It does not use advertising or analytics cookies. Read the <a href="/cookie-policy.html">Cookie &amp; Local Storage Policy</a>.</p>
+      <div class="gb-consent-actions">
+        <a class="gb-consent-btn" href="/cookie-policy.html">Read policy</a>
+        <button type="button" class="gb-consent-btn gb-consent-dismiss" data-gb-consent-dismiss>Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="gb-legal-header">
+    <div class="gb-legal-header-inner">
+      <a class="gb-legal-brand" href="/home.html">GlowBerrie<small>Care &amp; Clarity</small></a>
+      <nav class="gb-legal-nav" aria-label="Policy pages">
+        <a href="/home.html">Home</a>
+        <a href="/cookie-policy.html" aria-current="page">Cookies</a>
+        <a href="/privacy-choices.html">Privacy choices</a>
+        <a href="/security.html">Security</a>
+        <a href="/accessibility.html">Accessibility</a>
+        <a href="/refund-policy.html">Refunds</a>
+        <a href="/shipping-policy.html">Shipping</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="gb-legal-main" class="gb-legal-shell">
+    <p class="gb-legal-eyebrow">Policy &amp; transparency</p>
+    <h1>Cookie &amp; Local Storage Policy</h1>
+    <p class="gb-legal-updated">Draft version: 12 December 2026 &middot; Requires legal and business review</p>
+
+    <aside class="gb-legal-callout gb-legal-callout-review" aria-label="Review notice">
+      <span class="gb-legal-callout-title">Review required before publication</span>
+      <p>This page describes the current GlowBerrie implementation as observed during an internal review. Items in <span class="gb-legal-placeholder">[square brackets]</span> are placeholders. A qualified legal professional and the business owner must review and approve this page before it is relied on.</p>
+    </aside>
+
+    <nav class="gb-legal-toc" data-gb-toc hidden aria-label="On this page">
+      <p class="gb-legal-toc-title">On this page</p>
+    </nav>
+
+    <h2 id="scope">1. Scope of this policy</h2>
+    <p>This policy explains how GlowBerrie uses cookies and browser local storage when you visit the store, sign in, manage a cart, place an order, or use the new policy pages. It should be read together with the <a href="/privacy-policy.html">Privacy Policy</a> and the <a href="/privacy-choices.html">Privacy Rights page</a>.</p>
+    <p>This is an informational page, not legal advice. The business must confirm that the descriptions below remain accurate whenever the site changes.</p>
+
+    <h2 id="what-storage-is">2. Cookies and local storage</h2>
+    <p>A cookie is a small file that a website asks your browser to store. Local storage is a browser feature that lets a site keep small amounts of data on your device. Both can be cleared through your browser settings.</p>
+    <p>GlowBerrie does not use these technologies to build advertising profiles. At the time of this review, no analytics, advertising, or social-media tracking scripts were found in the store frontend.</p>
+
+    <h2 id="what-we-use">3. Essential and functional storage we use</h2>
+    <p>The following storage is used to operate the store. It is not used for advertising.</p>
+
+    <div class="gb-legal-table-wrap">
+      <table class="gb-legal-table">
+        <caption>Storage used by the current GlowBerrie frontend and backend</caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Type</th>
+            <th scope="col">Purpose</th>
+            <th scope="col">Typical lifetime</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">accessToken</th>
+            <td>Cookie set by the backend</td>
+            <td>Authentication support. The backend sets this HttpOnly cookie for browser compatibility. The primary authentication mechanism used by the frontend is the Bearer token described below.</td>
+            <td>Session or server-configured lifetime; cleared by logout or browser controls.</td>
+          </tr>
+          <tr>
+            <th scope="row">glowberrie_access_token</th>
+            <td>Local storage</td>
+            <td>Stores the JWT access token used to authenticate API requests. This keeps you signed in across page reloads.</td>
+            <td>Access tokens default to 30 minutes in the current configuration; cleared on logout.</td>
+          </tr>
+          <tr>
+            <th scope="row">glowberrie_refresh_token</th>
+            <td>Local storage</td>
+            <td>Stores the JWT refresh token used to obtain a new access token. Refresh tokens are rotated and can be revoked by the backend.</td>
+            <td>Refresh tokens default to 7 days (168 hours); cleared on logout.</td>
+          </tr>
+          <tr>
+            <th scope="row">gb-consent-dismissed</th>
+            <td>Local storage</td>
+            <td>Remembers that you dismissed the essential-storage notice shown on these policy pages.</td>
+            <td>Until you clear browser storage.</td>
+          </tr>
+          <tr>
+            <th scope="row">gb-a11y-preferences</th>
+            <td>Local storage</td>
+            <td>Remembers accessibility toolbar choices such as text size, high contrast, reduced motion, and underlined links.</td>
+            <td>Until you reset the toolbar or clear browser storage.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>GlowBerrie does not store full card numbers, CVV codes, or card PINs in its own browser storage or payment records.</p>
+
+    <h2 id="payments">4. Payment provider</h2>
+    <p>When you choose to pay online, the Razorpay Checkout script is loaded from Razorpay&rsquo;s servers. Razorpay may use its own cookies or browser storage and processes payment information under its own privacy policy. GlowBerrie does not control Razorpay&rsquo;s storage. See the <a href="https://razorpay.com/privacy/" rel="noopener noreferrer external">Razorpay privacy policy</a> for details.</p>
+    <p>If online payment is not configured for a deployment, the store may show only the payment methods that are available in that environment.</p>
+
+    <h2 id="no-tracking">5. No analytics or advertising tracking</h2>
+    <p>At the time of this review, GlowBerrie did not load analytics, advertising, or social-media tracking scripts. If the business adds any non-essential technology later, this policy must be updated and any consent required by applicable law must be obtained before it is used.</p>
+
+    <h2 id="managing">6. Managing or deleting storage</h2>
+    <p>You can view, block, or delete cookies and local storage through your browser settings. Clearing GlowBerrie storage will usually sign you out and may reset the accessibility toolbar and the notice dismissal.</p>
+    <p>If you block all storage, sign-in, cart, checkout, and order-history features may not work because the store uses authentication tokens to connect your browser to your account.</p>
+
+    <h2 id="consent">7. Why there is no consent wall</h2>
+    <p>These policy pages show a dismissible notice instead of a blocking consent wall. The notice is informational. GlowBerrie currently relies on essential and functional storage only, so it does not ask you to accept advertising or analytics cookies.</p>
+
+    <h2 id="changes">8. Changes to this policy</h2>
+    <p>This draft may change when the business confirms its legal details, retention periods, hosting providers, or payment configuration. The &ldquo;draft version&rdquo; date at the top will be updated when the page is reviewed.</p>
+
+    <h2 id="contact">9. Contact</h2>
+    <p>Questions about this policy can be sent to <span class="gb-legal-placeholder">[privacy contact email]</span>. The grievance officer details are on the <a href="/contact.html">Contact &amp; Grievance Redressal page</a>.</p>
+
+    <div class="gb-legal-actions">
+      <button type="button" class="gb-legal-btn gb-legal-btn-secondary" data-gb-print hidden>Print this page</button>
+      <button type="button" class="gb-legal-btn gb-legal-btn-secondary" data-gb-back-to-top hidden>Back to top</button>
+    </div>
+  </main>
+
+  <footer class="gb-legal-footer">
+    <div class="gb-legal-footer-inner">
+      <div>
+        <p class="gb-legal-footer-brand">GlowBerrie</p>
+        <p class="gb-legal-footer-note">Skincare and beauty, thoughtfully selected. These policy pages are independent additions and do not change the existing shop pages.</p>
+        <p class="gb-legal-footer-note">Business: <span class="gb-legal-placeholder">[registered business name]</span><br>Address: <span class="gb-legal-placeholder">[registered address]</span></p>
+      </div>
+      <div>
+        <h2>Policies</h2>
+        <ul>
+          <li><a href="/cookie-policy.html">Cookie &amp; Local Storage</a></li>
+          <li><a href="/privacy-choices.html">Privacy Rights</a></li>
+          <li><a href="/refund-policy.html">Refund &amp; Cancellation</a></li>
+          <li><a href="/shipping-policy.html">Shipping &amp; Delivery</a></li>
+          <li><a href="/security.html">Security &amp; Data Protection</a></li>
+          <li><a href="/accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help &amp; site</h2>
+        <ul>
+          <li><a href="/contact.html">Contact &amp; Grievance</a></li>
+          <li><a href="/privacy-policy.html">Privacy Policy (existing)</a></li>
+          <li><a href="/terms-and-conditions.html">Terms &amp; Conditions (existing)</a></li>
+          <li><a href="/home.html">Shop home</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="gb-legal-footer-bottom">
+      <span>&copy; <span data-gb-year>2026</span> GlowBerrie. All rights reserved.</span>
+      <span>Policy pages require legal review before publication.</span>
+    </div>
+  </footer>
+
+  <div class="gb-a11y-toolbar" data-gb-a11y>
+    <button type="button" class="gb-a11y-toggle" data-gb-a11y-toggle aria-expanded="false" aria-controls="gb-a11y-panel">Accessibility</button>
+    <div class="gb-a11y-panel" id="gb-a11y-panel" data-gb-a11y-panel role="dialog" aria-label="Accessibility options" hidden>
+      <h2 class="gb-a11y-title">Accessibility options</h2>
+      <div class="gb-a11y-row">
+        <span class="gb-a11y-label" id="gb-a11y-text-label">Text size</span>
+        <span role="group" aria-labelledby="gb-a11y-text-label">
+          <button type="button" class="gb-a11y-btn" data-gb-a11y-text="decrease" aria-label="Decrease text size">A&minus;</button>
+          <button type="button" class="gb-a11y-btn" data-gb-a11y-text="reset" aria-label="Reset text size">A</button>
+          <button type="button" class="gb-a11y-btn" data-gb-a11y-text="increase" aria-label="Increase text size">A+</button>
+        </span>
+      </div>
+      <button type="button" class="gb-a11y-btn gb-a11y-block" data-gb-a11y-option="contrast" aria-pressed="false">High contrast</button>
+      <button type="button" class="gb-a11y-btn gb-a11y-block" data-gb-a11y-option="motion" aria-pressed="false">Reduce motion</button>
+      <button type="button" class="gb-a11y-btn gb-a11y-block" data-gb-a11y-option="underline" aria-pressed="false">Underline links</button>
+      <button type="button" class="gb-a11y-btn gb-a11y-block gb-a11y-reset" data-gb-a11y-reset>Reset all preferences</button>
+      <p class="gb-a11y-status" data-gb-a11y-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="/js/legal-pages.js" defer></script>
+  <script src="/js/a11y-toolbar.js" defer></script>
+  <script src="/js/consent-notice.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* ==========================================================================
+   GlowBerrie — essential-storage notice (Phase 1, Option B)
+   --------------------------------------------------------------------------
+   Loaded only by the new independent policy pages. All classes use the
+   gb-consent- prefix. The notice is an inline, non-blocking information bar;
+   it is not a consent wall and it does not use tracking. Scoped so it cannot
+   affect an existing page.
+   ========================================================================== */
+
+.gb-consent-notice {
+  background: #FFFBF5;
+  color: #292321;
+  border-bottom: 1px solid rgba(114, 47, 67, 0.18);
+  box-shadow: 0 10px 30px -24px rgba(41, 35, 33, 0.6);
+  font-family: "Jost", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.gb-consent-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  justify-content: space-between;
+}
+
+.gb-consent-text {
+  margin: 0;
+  max-width: 72ch;
+}
+
+.gb-consent-text a {
+  color: #722F43;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.gb-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.gb-consent-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #722F43;
+  background: #722F43;
+  color: #F8F1E8;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.gb-consent-btn:hover {
+  background: #55202F;
+}
+
+.gb-consent-dismiss {
+  background: transparent;
+  color: #722F43;
+}
+
+.gb-consent-dismiss:hover {
+  background: rgba(114, 47, 67, 0.08);
+}
+
+html.gb-a11y-contrast .gb-consent-notice {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+html.gb-a11y-contrast .gb-consent-text a {
+  color: #FFE066;
+}
+
+html.gb-a11y-contrast .gb-consent-btn {
+  background: #FFE066;
+  color: #000000;
+  border-color: #FFE066;
+}
+
+html.gb-a11y-contrast .gb-consent-dismiss {
+  background: transparent;
+  color: #FFFFFF;
+}
+
+@media (max-width: 560px) {
+  .gb-consent-inner {
+    align-items: flex-start;
+  }
+
+  .gb-consent-actions {
+    width: 100%;
+  }
+}
+
+@media print {
+  .gb-consent-notice {
+    display: none !important;
+  }
+}
