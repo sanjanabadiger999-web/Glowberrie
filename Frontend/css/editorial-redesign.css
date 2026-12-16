@@ -1042,6 +1042,54 @@ html.ed-redesign .brand-panel {
   border-radius: 0;
 }
 
+/* The GlowBerrie shelf panel has a single content child, so stretch it across
+   both grid tracks instead of leaving the second column empty. The facts fill
+   the right side and the copy keeps the left. */
+html.ed-redesign .brand-panel > div:only-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  grid-template-areas:
+    "eyebrow facts"
+    "title facts"
+    "note facts";
+  align-items: start;
+  align-content: center;
+  column-gap: clamp(24px, 4vw, 64px);
+  width: 100%;
+}
+
+html.ed-redesign .brand-panel .hero-eyebrow {
+  grid-area: eyebrow;
+  align-self: end;
+}
+
+html.ed-redesign .brand-panel h2 {
+  grid-area: title;
+}
+
+html.ed-redesign .brand-panel p {
+  grid-area: note;
+  max-width: none;
+}
+
+html.ed-redesign .brand-panel .brand-facts {
+  grid-area: facts;
+  align-self: center;
+  margin-top: 0;
+}
+
+@media (max-width: 860px) {
+  html.ed-redesign .brand-panel > div:only-child {
+    grid-template-columns: 1fr;
+    grid-template-areas: "eyebrow" "title" "note" "facts";
+  }
+
+  html.ed-redesign .brand-panel .brand-facts {
+    margin-top: var(--space-5);
+  }
+}
+
 html.ed-redesign .site-footer {
   background: var(--ed-ink);
   color: var(--ed-plaster);
