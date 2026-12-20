@@ -56,20 +56,50 @@ export async function refreshAccessToken() {
   }
 }
 
-// fetch() that attaches the Bearer access token and transparently retries once
-// with a rotated token when the access token has expired (HTTP 401).
+export function isNetworkError(error) {
+  return Boolean(error) && (
+    error instanceof TypeError ||
+    /failed to fetch|networkerror|load failed|terminated/i.test(error.message || String(error))
+  );
+}
+
+// A Render free-tier instance can be asleep when the first request after a
+// quiet spell arrives. Retry ONLY safe/idempotent methods: replaying a POST
+// could add the same cart item twice or create two orders.
+async function fetchWithRetry(url, options = {}) {
+  const method = (options.method || 'GET').toUpperCase();
+  const retryable = method === 'GET' || method === 'HEAD' || method === 'PUT' || method === 'DELETE';
+  const attempts = retryable ? 2 : 1;
+  let lastError;
+
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    try {
+      return await fetch(url, { ...options, credentials: options.credentials || 'include' });
+    } catch (error) {
+      lastError = error;
+      if (!retryable || attempt === attempts - 1 || !isNetworkError(error)) throw error;
+      await new Promise((resolve) => window.setTimeout(resolve, 450));
+    }
+  }
+
+  throw lastError;
+}
+
+// fetch() that attaches the Bearer access token and the HttpOnly cookie,
+// retries transient network failures for safe methods, and transparently
+// retries once with a rotated token when the access token has expired (401).
 export async function fetchWithAuth(url, options = {}) {
   let headers = { ...(options.headers || {}) };
   const accessToken = auth.getAccessToken();
   if (accessToken) headers.Authorization = 'Bearer ' + accessToken;
 
-  let response = await fetch(url, { ...options, headers });
+  let response = await fetchWithRetry(url, { ...options, headers });
 
   if (response.status === 401 && auth.getRefreshToken()) {
     const newAccessToken = await refreshAccessToken();
     if (newAccessToken) {
       headers = { ...(options.headers || {}), Authorization: 'Bearer ' + newAccessToken };
-      response = await fetch(url, { ...options, headers });
+      response = await fetchWithRetry(url, { ...options, headers });
     }
   }
 

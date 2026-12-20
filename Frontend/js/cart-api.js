@@ -1,4 +1,4 @@
-import { auth, fetchWithAuth } from './auth.js';
+import { auth, fetchWithAuth, isNetworkError } from './auth.js';
 
 const CART_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/+$/, '') + '/api/cart';
 
@@ -11,10 +11,20 @@ const CART_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8080').repla
 // product name, category, image and price from the catalog, so nothing the
 // client sends can be spoofed into the cart.
 async function cartRequest(path, options = {}) {
-  const response = await fetchWithAuth(CART_URL + path, {
-    ...options,
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-  });
+  let response;
+  try {
+    response = await fetchWithAuth(CART_URL + path, {
+      ...options,
+      headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    });
+  } catch (error) {
+    if (isNetworkError(error)) {
+      const friendly = new Error('Cannot reach the backend right now. It may be waking up; please retry.');
+      friendly.isNetworkError = true;
+      throw friendly;
+    }
+    throw error;
+  }
 
   if (response.status === 401) {
     auth.clearTokens();
@@ -40,11 +50,29 @@ export function fetchCart() {
   return cartRequest('');
 }
 
-export function addToCart(productId, quantity) {
-  return cartRequest('', {
-    method: 'POST',
-    body: JSON.stringify({ productId, quantity }),
-  });
+export async function addToCart(productId, quantity) {
+  try {
+    return await cartRequest('', {
+      method: 'POST',
+      body: JSON.stringify({ productId, quantity }),
+    });
+  } catch (error) {
+    if (!error.isNetworkError) throw error;
+
+    // A POST is never replayed automatically (that could double the quantity).
+    // Check with a safe GET in case the backend actually saved it before the
+    // connection was lost.
+    try {
+      const cart = await fetchCart();
+      const saved = (cart.items || []).some(
+        (item) => String(item.productId) === String(productId)
+      );
+      if (saved) return cart;
+    } catch (_) {
+      // Fall through to the friendly retry message.
+    }
+    throw new Error('Cannot reach the backend right now. It may be waking up; please try again.');
+  }
 }
 
 export function setCartQuantity(productId, quantity) {

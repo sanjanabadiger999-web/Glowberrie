@@ -86,8 +86,11 @@ function createItemCard(item) {
     const img = document.createElement('img');
     img.src = imageUrl;
     img.alt = item.productName || 'Product image';
-    img.loading = 'lazy';
+    // Cart thumbnails are few and above the fold: load them immediately.
+    img.loading = 'eager';
+    img.fetchPriority = 'high';
     img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
     img.width = 300;
     img.height = 300;
     img.onerror = () => img.replaceWith(createPlaceholder(item.productName));
