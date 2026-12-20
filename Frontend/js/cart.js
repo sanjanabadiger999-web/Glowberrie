@@ -14,9 +14,9 @@ import {
   cancelOrder,
   createOrder,
   createRazorpayOrder,
-  fetchRazorpayConfig,
   verifyRazorpayPayment,
 } from './orders-api.js';
+import { getPaymentConfig, paymentNoticeMessage } from './payment-config.js';
 import { openRazorpayCheckout } from './razorpay.js';
 
 const view = document.getElementById('cartView');
@@ -39,9 +39,10 @@ const shipPhoneError = document.getElementById('shipPhoneError');
 const shipAddressError = document.getElementById('shipAddressError');
 
 let currentCart = null;
-let razorpayConfig = { configured: false, key: null, methods: null };
+let razorpayConfig = { configured: false, key: null, methods: null, error: null };
 let configLoaded = false;
 let paymentInFlight = false;
+let checkingConfig = false;
 
 function selectedPaymentMethod() {
   const checked = document.querySelector('input[name="paymentMethod"]:checked');
@@ -305,7 +306,7 @@ function renderCheckout(cart) {
 }
 
 function applyPaymentAvailability() {
-  if (paymentInFlight) return;
+  if (paymentInFlight || checkingConfig) return;
 
   if (isCashOnDelivery()) {
     paymentNotice.className = 'payment-notice';
@@ -321,41 +322,35 @@ function applyPaymentAvailability() {
   checkoutSecureNote.textContent =
     'Payments are processed by Razorpay. GlowBerrie never sees your payment details.';
 
-  if (razorpayConfig.error) {
-    paymentNotice.className = 'payment-notice warn';
-    paymentNotice.textContent =
-      'We could not check whether online payment is available. You can still try, or refresh the page.';
-    return;
-  }
+  const notice = paymentNoticeMessage(razorpayConfig);
+  paymentNotice.className = notice ? 'payment-notice warn' : 'payment-notice';
+  paymentNotice.textContent = notice;
 
-  if (!razorpayConfig.configured) {
-    paymentNotice.className = 'payment-notice warn';
-    paymentNotice.textContent = 'Online payment is not available right now. Please try again later.';
-    placeOrderBtn.disabled = true;
-    placeOrderBtn.textContent = 'Payment unavailable';
-    return;
-  }
-
-  paymentNotice.className = 'payment-notice';
-  paymentNotice.textContent = '';
+  // Never disable Pay permanently because of one failed check. Clicking Pay
+  // re-checks the server, so a waking backend or newly added keys are picked up.
   placeOrderBtn.disabled = false;
   placeOrderBtn.textContent = checkoutButtonLabel();
 }
 
-async function ensureCheckoutConfig() {
-  if (configLoaded) return;
-  configLoaded = true;
+async function ensureCheckoutConfig(force = false) {
+  if (!force && configLoaded) return;
+  if (checkingConfig) return;
+
+  checkingConfig = true;
+  paymentNotice.className = 'payment-notice warn';
+  paymentNotice.textContent = 'Checking payment availability...';
   try {
-    razorpayConfig = await fetchRazorpayConfig();
-  } catch (_) {
-    razorpayConfig = { configured: false, key: null, methods: null, error: true };
+    razorpayConfig = await getPaymentConfig({ force });
+    configLoaded = true;
+  } finally {
+    checkingConfig = false;
+    applyPaymentAvailability();
   }
-  applyPaymentAvailability();
 }
 
 function setBusy(busy, label) {
   paymentInFlight = busy;
-  placeOrderBtn.disabled = busy || (!isCashOnDelivery() && !razorpayConfig.configured);
+  placeOrderBtn.disabled = busy || (!isCashOnDelivery() && checkingConfig);
   placeOrderBtn.textContent = busy ? (label || 'Please wait...') : checkoutButtonLabel();
 }
 
@@ -422,7 +417,7 @@ async function handleCheckout(event) {
   event.preventDefault();
   clearAlert();
 
-  if (paymentInFlight) return;
+  if (paymentInFlight || checkingConfig) return;
 
   const values = validateForm();
   if (!values) {
@@ -431,9 +426,18 @@ async function handleCheckout(event) {
   }
 
   const cashOnDelivery = isCashOnDelivery();
-  if (!cashOnDelivery && !razorpayConfig.configured) {
-    showAlert('error', 'Online payment is not available right now.');
-    return;
+
+  // Always re-check at click time: the backend may have been asleep when the
+  // cart loaded, or its Razorpay keys may have been added since then.
+  if (!cashOnDelivery) {
+    await ensureCheckoutConfig(true);
+    if (!razorpayConfig.configured) {
+      showAlert(
+        'error',
+        paymentNoticeMessage(razorpayConfig) || 'Online payment is not available right now.'
+      );
+      return;
+    }
   }
 
   setBusy(true, 'Creating your order...');

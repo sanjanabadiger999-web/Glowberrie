@@ -69,8 +69,9 @@ export function cancelOrder(orderId) {
 /* ------------------------------ payments ------------------------------- */
 
 // { configured: boolean, key: string|null, methods: object } - the key id is public.
+// no-store means a backend redeploy with new keys is picked up immediately.
 export function fetchRazorpayConfig() {
-  return request(PAYMENTS_URL + '/config');
+  return request(PAYMENTS_URL + '/config', { cache: 'no-store' });
 }
 
 export function createRazorpayOrder(orderId) {

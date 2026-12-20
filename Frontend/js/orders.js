@@ -5,9 +5,9 @@ import {
   createRazorpayOrder,
   fetchOrder,
   fetchOrders,
-  fetchRazorpayConfig,
   verifyRazorpayPayment,
 } from './orders-api.js';
+import { getPaymentConfig, paymentNoticeMessage } from './payment-config.js';
 import { openRazorpayCheckout } from './razorpay.js';
 
 const view = document.getElementById('ordersView');
@@ -20,6 +20,7 @@ const paidFlag = params.get('paid') === '1';
 
 let razorpayConfig = null;
 let busy = false;
+let checkingPaymentConfig = false;
 
 /* ------------------------------- helpers -------------------------------- */
 
@@ -129,28 +130,42 @@ function createThumb(item) {
 
 /* ------------------------------ actions --------------------------------- */
 
-async function ensureConfig() {
-  if (razorpayConfig) return razorpayConfig;
-  try {
-    razorpayConfig = await fetchRazorpayConfig();
-  } catch (_) {
-    razorpayConfig = { configured: false, key: null, methods: null, error: true };
-  }
+async function ensureConfig(force = false) {
+  if (!force && razorpayConfig) return razorpayConfig;
+  razorpayConfig = await getPaymentConfig({ force });
   return razorpayConfig;
 }
 
 async function payOrder(order, button) {
-  if (busy) return;
+  if (busy || checkingPaymentConfig) return;
   clearAlert();
 
-  const config = await ensureConfig();
+  const original = button ? button.textContent : '';
+  checkingPaymentConfig = true;
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'Checking payment...';
+  }
+
+  let config;
+  try {
+    // Fresh check on every attempt: a sleeping backend or keys added after
+    // page load must not leave the customer stuck on a stale "unavailable".
+    config = await ensureConfig(true);
+  } finally {
+    checkingPaymentConfig = false;
+    if (button && !busy) {
+      button.disabled = false;
+      button.textContent = original;
+    }
+  }
+
   if (!config.configured) {
-    showAlert('error', 'Online payment is not available right now. Please try again later.');
+    showAlert('error', paymentNoticeMessage(config));
     return;
   }
 
   busy = true;
-  const original = button ? button.textContent : '';
   if (button) {
     button.disabled = true;
     button.textContent = 'Opening payment...';
