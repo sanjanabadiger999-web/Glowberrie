@@ -35,15 +35,15 @@ import { CATALOG_FALLBACK_PRODUCTS } from './catalog-fallback-data.js';
     },
   ];
 
+  // December 4 collection shelf: five visible cards. Labels are editorial
+  // copy only; counts, product images and filtering still use the real API
+  // category, so no catalogue data is invented or changed.
   const CATEGORY_ORDER = [
-    'Cleansers',
-    'Toners & Essences',
-    'Serums',
-    'Moisturizers & Creams',
-    'Sunscreens',
-    'Masks & Exfoliators',
-    'Eye & Lip Care',
-    'Body Skincare',
+    { label: 'Eye Care', category: 'Eye & Lip Care' },
+    { label: 'Body Skincare', category: 'Body Skincare' },
+    { label: 'Cleansers', category: 'Cleansers' },
+    { label: 'Toners & Essences', category: 'Toners & Essences' },
+    { label: 'Serums', category: 'Serums' },
   ];
 
   const RITUALS = [
@@ -288,10 +288,10 @@ import { CATALOG_FALLBACK_PRODUCTS } from './catalog-fallback-data.js';
     }
   }
 
-  function buildCategoryItem(category, count, product, duplicate) {
+  function buildCategoryItem(definition, count, product, duplicate) {
     const button = make('button', 'ed-cat-item');
     button.type = 'button';
-    button.dataset.category = category;
+    button.dataset.category = definition.category;
     if (duplicate) button.setAttribute('aria-hidden', 'true');
     button.tabIndex = duplicate ? -1 : 0;
 
@@ -299,13 +299,13 @@ import { CATALOG_FALLBACK_PRODUCTS } from './catalog-fallback-data.js';
     if (product) {
       media.appendChild(productImage(product, '', { width: 500, height: 500 }));
     } else {
-      media.appendChild(make('div', 'product-placeholder', category.charAt(0).toUpperCase()));
+      media.appendChild(make('div', 'product-placeholder', definition.label.charAt(0).toUpperCase()));
     }
     button.appendChild(media);
-    button.appendChild(make('span', '', category));
+    button.appendChild(make('span', '', definition.label));
     button.appendChild(make('small', '', count ? count + ' products' : 'GlowBerrie category'));
 
-    button.addEventListener('click', () => activateCategory(category));
+    button.addEventListener('click', () => activateCategory(definition.category));
     return button;
   }
 
@@ -314,7 +314,16 @@ import { CATALOG_FALLBACK_PRODUCTS } from './catalog-fallback-data.js';
       const label = button.textContent.trim();
       return label === category || label.startsWith(category + ' (');
     });
-    if (chip) chip.click();
+
+    // The catalogue filter is not always rendered (for example when the API
+    // request fails or a cached bundle is still loading). Keep the card useful
+    // by opening the same category listing the chip would have selected.
+    if (!chip) {
+      window.location.href = 'home.html?category=' + encodeURIComponent(category);
+      return;
+    }
+
+    chip.click();
 
     document.querySelectorAll('.ed-cat-item').forEach((item) => {
       item.classList.toggle('is-selected', item.dataset.category === category);
@@ -329,18 +338,17 @@ import { CATALOG_FALLBACK_PRODUCTS } from './catalog-fallback-data.js';
   function tryBuildMarquee() {
     if (!state.dataLoaded) return;
     const track = byId('edMarqueeTrack');
-    const filter = byId('categoryFilter');
-    if (!track || !filter || track.childElementCount || !filter.querySelector('.chip')) return;
+    if (!track || track.childElementCount) return;
 
     const groups = [make('div', 'ed-marquee-group'), make('div', 'ed-marquee-group')];
     groups[1].setAttribute('aria-hidden', 'true');
 
     for (const group of groups) {
       const duplicate = group === groups[1];
-      for (const category of CATEGORY_ORDER) {
-        const categoryEntry = state.categories.find((entry) => entry.category === category);
-        const product = productForCategory(category);
-        group.appendChild(buildCategoryItem(category, categoryEntry?.productCount, product, duplicate));
+      for (const definition of CATEGORY_ORDER) {
+        const categoryEntry = state.categories.find((entry) => entry.category === definition.category);
+        const product = productForCategory(definition.category);
+        group.appendChild(buildCategoryItem(definition, categoryEntry?.productCount, product, duplicate));
       }
     }
 
