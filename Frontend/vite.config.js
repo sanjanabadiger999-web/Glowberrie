@@ -22,20 +22,44 @@ function adminLoginRoute() {
 }
 
 function burgundyCssLastInBuild() {
-  const burgundyLink = /<link\b[^>]*href="[^"]*burgundy-champagne[^"]*\.css"[^>]*>\s*/gi;
+  const literalBurgundyLink = /<link\b[^>]*href="[^"]*burgundy-champagne[^"]*\.css"[^>]*>\s*/gi;
 
   return {
     name: 'glowberrie-burgundy-css-last',
     apply: 'build',
     transformIndexHtml: {
       order: 'post',
-      handler(html) {
-        const links = html.match(burgundyLink);
+      handler(html, ctx) {
+        let linkPattern = literalBurgundyLink;
+
+        // Vite rewrites the <link> to a hashed /assets/... file during the
+        // build. Find that generated stylesheet by its burgundy theme tokens
+        // and keep it last, exactly as the original design intended.
+        const bundle = ctx && ctx.bundle;
+        if (bundle) {
+          const burgundyCss = Object.values(bundle).find((item) => {
+            if (!item || item.type !== 'asset' || !/\.css$/i.test(item.fileName || '')) {
+              return false;
+            }
+            const source = typeof item.source === 'string'
+              ? item.source
+              : Buffer.from(item.source || []).toString('utf8');
+            return /--gb-burgundy\s*:/.test(source);
+          });
+
+          if (burgundyCss) {
+            const href = '/' + burgundyCss.fileName.replace(/^\/+/, '');
+            const escaped = href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            linkPattern = new RegExp('<link\\b[^>]*href="' + escaped + '"[^>]*>\\s*', 'gi');
+          }
+        }
+
+        const links = html.match(linkPattern);
         if (!links) return html;
 
         return html
-          .replace(burgundyLink, '')
-          .replace(/<\/head>/i, `${links[0].trim()}\n</head>`);
+          .replace(linkPattern, '')
+          .replace(/<\/head>/i, `${links[links.length - 1].trim()}\n</head>`);
       },
     },
   };
